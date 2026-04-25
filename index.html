@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chand Aushdhalaya — Classical Ayurvedic Manufacturer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Firebase — loaded as module, exposed globally -->
+<script type="module">
+import { initializeApp }   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, doc, setDoc, increment }
+                            from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey:            "AIzaSyBtGgX88_L_OiRwYFfhmvqoz22Ao4jRViY",
+  authDomain:        "chand-analytics.firebaseapp.com",
+  projectId:         "chand-analytics",
+  storageBucket:     "chand-analytics.firebasestorage.app",
+  messagingSenderId: "182483504773",
+  appId:             "1:182483504773:web:ab9efcf5e5ec87d37f63ec"
+});
+const db = getFirestore(app);
+
+/* Expose helpers to global scope for use in regular scripts */
+window._fsDb = db;
+window._fsDoc = doc;
+window._fsSetDoc = setDoc;
+window._fsIncrement = increment;
+window._fsReady = true;
+
+/* Dispatch event so analytics engine knows Firebase is ready */
+window.dispatchEvent(new Event('firebase-ready'));
+</script>
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --ink:       #2B2B2B;
+  --ink-80:    rgba(43,43,43,.8);
+  --ink-40:    rgba(43,43,43,.4);
+  --ink-12:    rgba(43,43,43,.12);
+  --ink-06:    rgba(43,43,43,.06);
+
+  --gold:      #C5A059;
+  --gold-lt:   #D4B06A;
+  --gold-pale: #FBF5E6;
+  --gold-rule: #C5A059;
+
+  --maroon:    #2D5A27;
+  --maroon-lt: #3A7033;
+  --maroon-bg: #F0F5EF;
+
+  --cream:     #FDFBF7;
+  --paper:     #FDFBF7;
+  --white:     #FFFFFF;
+
+  /* category palette */
+  --c-aa:  #6B2D8B; --c-aa-bg: #F5EDF9;
+  --c-ch:  #9C6B00; --c-ch-bg: #FFF8E0;
+  --c-ka:  #1B5E82; --c-ka-bg: #E6F3FA;
+  --c-va:  #1E6B3A; --c-va-bg: #E6F4EC;
+  --c-gu:  #006D74; --c-gu-bg: #E0F4F5;
+  --c-pp:  #4A3A9C; --c-pp-bg: #EEECF9;
+  --c-rr:  #8B1A4A; --c-rr-bg: #F9E8F0;
+  --c-bh:  #5C3D1E; --c-bh-bg: #F5EDDF;
+  --c-lo:  #3A4A52; --c-lo-bg: #EBF0F2;
+  --c-ta:  #00558A; --c-ta-bg: #E0EEF8;
+  --c-mi:  #3B6B24; --c-mi-bg: #EBF5E3;
+
+  --ff-display: 'Inter', system-ui, sans-serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+
+  --r-card: 12px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.06), 0 2px 12px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.06);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════
+   MASTHEAD
+═══════════════════════════════════════ */
+.masthead {
+  background: var(--maroon);
+  position: relative;
+  overflow: hidden;
+}
+.masthead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 90% -10%, rgba(197,160,89,.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at -10% 110%, rgba(197,160,89,.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.masthead-inner {
+  position: relative;
+  z-index: 1;
+  padding: 24px 20px 0;
+}
+.mast-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-block {}
+.brand-en {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #C5A059;
+  letter-spacing: -.2px;
+  line-height: 1.1;
+}
+.brand-hi {
+  font-size: 13px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: rgba(255,255,255,.55);
+  margin-top: 2px;
+  letter-spacing: .5px;
+}
+.brand-tagline {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  margin-top: 6px;
+}
+
+.trust-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+.tc {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  color: #C5A059;
+  border: .5px solid rgba(197,160,89,.4);
+  border-radius: 3px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C5A059 30%, #C5A059 70%, transparent);
+  margin: 16px 0;
+  opacity: .6;
+}
+
+/* Stat strip */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-top: .5px solid rgba(255,255,255,.1);
+  padding: 12px 0;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--ff-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #C5A059;
+  line-height: 1;
+}
+.stat-lbl {
+  font-size: 9px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  margin-top: 2px;
+}
+
+.years-highlight {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.years-badge {
+  display: inline-block;
+  background: rgba(197,160,89,.15);
+  border: .5px solid rgba(197,160,89,.5);
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #C5A059;
+  letter-spacing: .4px;
+}
+
+/* Sync bar */
+.sync-bar {
+  background: rgba(0,0,0,.25);
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: rgba(255,255,255,.5);
+}
+.sync-dot { width:6px;height:6px;border-radius:50%;background:#6B6355;flex-shrink:0; }
+.sync-dot.live { background:#4CAF50;box-shadow:0 0 5px #4CAF50; }
+.sync-dot.loading { background:#FFC107;animation:blink .9s ease infinite; }
+.sync-dot.error { background:#F44336; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ═══════════════════════════════════════
+   SEARCH + CONTROLS
+═══════════════════════════════════════ */
+.controls {
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink-12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.search-row {
+  padding: 12px 16px 0;
+  position: relative;
+}
+.search-ico {
+  position: absolute;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-40);
+  font-size: 15px;
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  background: var(--cream);
+  border: 1px solid var(--ink-12);
+  border-radius: 8px;
+  padding: 10px 14px 10px 38px;
+  font-family: var(--ff-body);
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s;
+}
+.search-input:focus { border-color: var(--gold); }
+.search-input::placeholder { color: var(--ink-40); }
+
+/* Category pills */
+.cat-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  scrollbar-width: none;
+}
+.cat-pills::-webkit-scrollbar { display:none; }
+.pill {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--ink-12);
+  background: var(--cream);
+  color: var(--ink-80);
+  transition: all .18s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.pill.active { background: var(--maroon); color:#fff; border-color:var(--maroon); }
+.pill.best.active { background: var(--gold); border-color:var(--gold); color:#fff; }
+.pill-dot { width:6px;height:6px;border-radius:50%; }
+
+/* Filter row */
+.filter-row {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-items: center;
+}
+.filter-row::-webkit-scrollbar { display:none; }
+.fsel {
+  flex-shrink: 0;
+  background: var(--cream);
+  border: 1px solid var(--ink-12);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-family: var(--ff-body);
+  font-size: 11px;
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+}
+.result-info {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-40);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.result-info strong { color: var(--maroon); font-weight: 500; }
+
+/* View toggle */
+.vtog { display:flex;gap:3px;flex-shrink:0; }
+.vt {
+  width: 28px; height: 28px;
+  border: 1px solid var(--ink-12);
+  border-radius: 6px;
+  background: var(--cream);
+  display: flex; align-items:center; justify-content:center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all .18s;
+  color: var(--ink-40);
+}
+.vt.active { background:var(--maroon); color:#fff; border-color:var(--maroon); }
+
+/* ═══════════════════════════════════════
+   PRODUCT GRID
+═══════════════════════════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 12px 100px;
+}
+.grid.list { grid-template-columns: 1fr; }
+
+/* ═══════════════════════════════════════
+   PRODUCT CARD
+═══════════════════════════════════════ */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--ink-12);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  transition: box-shadow .22s, transform .22s, border-color .22s;
+  cursor: pointer;
+  position: relative;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-rule);
+  transform: translateY(-1px);
+}
+.card.bestseller { border-color: #D4A84B; }
+
+/* Card top band — category colour */
+.card-band {
+  height: 4px;
+  width: 100%;
+}
+
+/* Card image zone */
+.card-img {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-emoji { font-size: 28px; position:relative;z-index:1; }
+.card-img-bg {
+  position: absolute;
+  inset: 0;
+  opacity: .25;
+  background-size: 30px;
+}
+
+/* Best-seller ribbon */
+.bs-ribbon {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+/* Rate badge */
+.rate-badge {
+  position: absolute;
+  bottom: 0; left:0; right:0;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px 8px;
+  backdrop-filter: blur(4px);
+}
+.rate-badge.has { background: rgba(30,107,58,.85); color:#C8F0D4; }
+
+/* Card body */
+.card-body { padding: 10px; }
+.card-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.card-name {
+  font-family: var(--ff-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.card-name-hi {
+  font-size: 10px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: var(--ink-40);
+  margin-bottom: 7px;
+  line-height: 1.4;
+}
+
+/* Use-case chips — bilingual */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-bottom: 7px;
+}
+.chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 9px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 8px;
+  line-height: 1.3;
+  gap: 1px;
+}
+.chip-en {
+  font-family: var(--ff-body);
+  font-weight: 600;
+  font-size: 9px;
+  line-height: 1.2;
+}
+.chip-hi {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  opacity: .75;
+  line-height: 1.2;
+}
+
+/* Rog preview */
+.rog-preview {
+  font-size: 10px;
+  color: var(--ink-40);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+/* Card footer */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--ink-06);
+  padding-top: 7px;
+  gap: 4px;
+}
+.moq-label {
+  font-size: 9px;
+  color: var(--ink-40);
+  line-height: 1.3;
+}
+.moq-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1;
+}
+.btn-row { display:flex;gap:4px;flex-shrink:0; }
+
+.btn-moq {
+  background: var(--cream);
+  border: 1px solid var(--ink-12);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-family: var(--ff-body);
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--ink-80);
+  transition: all .18s;
+  white-space: nowrap;
+}
+.btn-moq:hover { background:var(--gold-pale); border-color:var(--gold); color:var(--gold); }
+.btn-enq {
+  background: var(--maroon);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-family: var(--ff-body);
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+  white-space: nowrap;
+  transition: background .18s;
+}
+.btn-enq:hover { background: var(--maroon-lt); }
+
+/* ════ LIST VIEW ════ */
+.grid.list .card { display:flex;flex-direction:row;min-height:0; }
+.grid.list .card-band { position:absolute;top:0;left:0;bottom:0;right:auto;width:4px;height:auto; }
+.grid.list .card-img { width:72px;height:auto;min-height:72px;flex-shrink:0; }
+.grid.list .card-body { flex:1;padding:8px 10px; }
+.grid.list .card-name { font-size:13px; }
+.grid.list .card-footer { margin-top:auto; }
+
+/* ═══════════════════════════════════════
+   NO RESULTS
+═══════════════════════════════════════ */
+.nores {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-40);
+}
+.nores-icon { font-size:40px; margin-bottom:12px; }
+.nores-title { font-family:var(--ff-display); font-size:20px; font-weight:400; color:var(--ink-80); }
+.nores-sub { font-size:12px; margin-top:4px; }
+
+/* ═══════════════════════════════════════
+   BOTTOM SHEET — MOQ + RATES
+═══════════════════════════════════════ */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,20,16,.5);
+  z-index: 300;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+.overlay.open { display:flex; }
+
+.sheet {
+  background: var(--paper);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-width: 520px;
+  padding: 0 0 32px;
+  animation: slideUp .24s cubic-bezier(.22,.61,.36,1);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+@keyframes slideUp {
+  from { transform:translateY(60px);opacity:0; }
+  to   { transform:translateY(0);opacity:1; }
+}
+
+.sheet-handle-wrap { padding:12px 0 0;text-align:center; }
+.sheet-handle { width:36px;height:4px;border-radius:2px;background:var(--ink-12);display:inline-block; }
+
+.sheet-header {
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--ink-06);
+}
+.sheet-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.sheet-name {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.sheet-name-hi { font-size:12px; font-family:'Noto Sans Devanagari',sans-serif; color:var(--ink-40);margin-top:2px; }
+
+/* Rate card inside sheet */
+.rate-card {
+  margin: 14px 20px 0;
+  background: linear-gradient(135deg, #F0F8F2, #E6F4EC);
+  border: 1px solid #A8D5B5;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rate-card.no-rate { background:var(--cream);border-color:var(--ink-12); }
+.rate-big {
+  font-family: var(--ff-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: #1E6B3A;
+  line-height: 1;
+}
+.rate-big.contact { font-size:16px;color:var(--ink-80); }
+.rate-per { font-size:11px;color:#2E7D52;margin-top:2px; }
+.rate-icon { font-size:28px; }
+
+/* Sheet not connected */
+.sheet-warn {
+  margin: 10px 20px 0;
+  background: #FFF8E1;
+  border: 1px solid #FFD54F;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size:10px;
+  color:#7A5000;
+  line-height:1.5;
+  display:none;
+}
+.sheet-warn.show { display:block; }
+
+/* Sheet rows */
+.sheet-rows { padding: 0 20px; margin-top: 12px; }
+.sheet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ink-06);
+  gap: 12px;
+}
+.sheet-row:last-child { border-bottom:none; }
+.sr-label { font-size:11px;color:var(--ink-40); }
+.sr-value { font-size:12px;font-weight:500;color:var(--ink);text-align:right;max-width:60%; }
+
+.sheet-note {
+  margin: 8px 20px 0;
+  background: var(--cream);
+  border-radius:8px;
+  padding: 9px 12px;
+  font-size:10px;
+  color:var(--ink-40);
+  line-height:1.5;
+}
+
+/* Uses in sheet */
+.sheet-uses { padding:12px 20px 0; }
+.sheet-uses-title {
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  color:var(--ink-40);
+  margin-bottom:8px;
+}
+.uses-row { display:flex;gap:8px;align-items:flex-start; }
+.uses-lang {
+  font-size:9px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--ink-40);width:26px;flex-shrink:0;margin-top:2px;
+}
+.uses-text { font-size:12px;color:var(--ink-80);line-height:1.6;font-family:'Noto Sans Devanagari',sans-serif; }
+
+.sheet-close {
+  margin: 16px 20px 0;
+  width: calc(100% - 40px);
+  padding: 12px;
+  background: var(--maroon);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--ff-body);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition: background .18s;
+}
+.sheet-close:hover { background:var(--maroon-lt); }
+
+/* ═══════════════════════════════════════
+   BOTTOM CTA BAR
+═══════════════════════════════════════ */
+.bottom-bar {
+  position: fixed;
+  bottom: 0; left:0; right:0;
+  background: var(--maroon);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 200;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.15);
+}
+.bb-text { line-height:1.4; }
+.bb-title { font-size:12px;font-weight:500;color:#fff; }
+.bb-sub { font-size:10px;color:rgba(255,255,255,.5); }
+.btn-wa {
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-family: var(--ff-body);
+  font-weight: 600;
+  font-size:12px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition: background .18s;
+}
+.btn-wa:hover { background:var(--gold-lt); }
+
+/* ═══════════════════════════════════════
+   AUDIENCE SELECTOR (hero micro-feature)
+═══════════════════════════════════════ */
+.audience-bar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink-12);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.audience-bar::-webkit-scrollbar{display:none;}
+.aud-btn {
+  flex-shrink:0;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:500;
+  cursor:pointer;
+  border:1px solid var(--ink-12);
+  background: transparent;
+  color: var(--ink-80);
+  transition: all .18s;
+  display:flex;align-items:center;gap:5px;
+}
+.aud-btn.active { background:var(--maroon-bg);border-color:var(--maroon);color:var(--maroon); }
+.aud-label { font-size:9px;color:var(--ink-40);margin-left:auto;white-space:nowrap;align-self:center; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ MASTHEAD ═══════ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="mast-top">
+      <div class="brand-block">
+        <div class="brand-en">Chand Aushdhalaya</div>
+        <div class="brand-hi">चाँद औषधालय</div>
+        <div class="brand-tagline">Expertise in Ayurveda · Established in 1929</div>
+      </div>
+      <div class="trust-chips">
+        <div class="tc">✅ GMP Certified</div>
+        <div class="tc">🏅 ISO Certified</div>
+        <div class="tc">🌿 AYUSH Licensed</div>
+        <div class="tc">📜 Authentic Ayurveda</div>
+        <div class="tc">🔬 Lab Tested</div>
+      </div>
+    </div>
+    <div class="gold-rule"></div>
+    <div class="years-highlight">
+      <span class="years-badge">🏛️ 97+ Years of Ayurvedic Excellence</span>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><div class="stat-num">265+</div><div class="stat-lbl">Products</div></div>
+      <div class="stat"><div class="stat-num">11</div><div class="stat-lbl">Categories</div></div>
+      <div class="stat"><div class="stat-num">97+</div><div class="stat-lbl">Years</div></div>
+      <div class="stat"><div class="stat-num">10K+</div><div class="stat-lbl">Buyers</div></div>
+    </div>
+  </div>
+  <div class="sync-bar">
+    <span class="sync-dot loading" id="syncDot"></span>
+    <span id="syncText">Connecting to price sheet…</span>
+    <button id="admin-login-btn" style="margin-left:auto;background:rgba(197,160,89,.15);border:.5px solid rgba(197,160,89,.5);border-radius:6px;padding:4px 10px;font-family:inherit;font-size:10px;font-weight:500;color:#C5A059;cursor:pointer;letter-spacing:.3px;">⚙️ Admin</button>
+  </div>
+</header>
+
+<!-- ═══════ AUDIENCE SELECTOR ═══════ -->
+<div class="audience-bar">
+  <span class="aud-label">I am a:</span>
+  <button class="aud-btn active" data-aud="all" onclick="setAud('all',this)">🌿 All</button>
+  <button class="aud-btn" data-aud="doctor" onclick="setAud('doctor',this)">👨‍⚕️ Doctor</button>
+  <button class="aud-btn" data-aud="pharmacy" onclick="setAud('pharmacy',this)">🏪 Pharmacy</button>
+  <button class="aud-btn" data-aud="marketing" onclick="setAud('marketing',this)">📦 Marketing Co.</button>
+</div>
+
+<!-- ═══════ CONTROLS ═══════ -->
+<div class="controls">
+  <div class="search-row">
+    <span class="search-ico">🔍</span>
+    <input class="search-input" id="si" placeholder="Search by name, condition, ingredient, Hindi name…" oninput="render()">
+  </div>
+  <div class="cat-pills" id="catPills"></div>
+  <div class="filter-row">
+    <select class="fsel" id="catF" onchange="render()">
+      <option value="">All Categories</option>
+      <option>Asav-Arishta</option><option>Churna</option><option>Kadha</option>
+      <option>Vati</option><option>Guggul</option><option>Pishti-Parpati</option>
+      <option>Ras-Rasayan</option><option>Bhasma</option><option>Loha</option>
+      <option>Tail</option><option>Miscellaneous</option>
+    </select>
+    <select class="fsel" id="indF" onchange="render()">
+      <option value="">All Indications</option>
+      <option>Fever & Immunity</option><option>Digestive</option><option>Joint & Vata</option>
+      <option>Liver & Spleen</option><option>Women's Health</option><option>Respiratory</option>
+      <option>Skin & Blood</option><option>Heart & Nerve</option><option>Kidney & Urinary</option>
+      <option>Diabetes</option><option>Anaemia</option>
+    </select>
+    <select class="fsel" id="srt" onchange="render()">
+      <option value="">Default</option>
+      <option value="az">A → Z</option>
+      <option value="sr">SR No.</option>
+      <option value="rate_asc">Rate ↑</option>
+      <option value="rate_desc">Rate ↓</option>
+    </select>
+    <div class="result-info">Showing <strong id="cnt">0</strong></div>
+    <div class="vtog">
+      <button class="vt active" id="gb" onclick="setV('g')">⊞</button>
+      <button class="vt" id="lb" onclick="setV('l')">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ GRID ═══════ -->
+<div class="grid" id="pg"></div>
+
+<!-- ═══════ MOQ / RATE SHEET ═══════ -->
+<div class="overlay" id="overlay" onclick="closeSheet(event)">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle-wrap"><span class="sheet-handle"></span></div>
+    <div class="sheet-header">
+      <div class="sheet-cat-badge" id="shCat"></div>
+      <div class="sheet-name" id="shName"></div>
+      <div class="sheet-name-hi" id="shNameHi"></div>
+    </div>
+    <div class="sheet-warn" id="shWarn">⚠️ Google Sheet not yet connected. Showing default MOQ data. Add your sheet URL to display live rates.</div>
+    <div class="rate-card" id="rateCard">
+      <div>
+        <div class="rate-big" id="shRate"></div>
+        <div class="rate-per" id="shRatePer"></div>
+      </div>
+      <div class="rate-icon">💰</div>
+    </div>
+    <div class="sheet-rows" id="shRows"></div>
+    <div class="sheet-note" id="shNote"></div>
+    <div class="sheet-uses" id="shUses"></div>
+    <button class="sheet-close" onclick="document.getElementById('overlay').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<!-- ═══════ BOTTOM BAR ═══════ -->
+<div class="bottom-bar">
+  <div class="bb-text">
+    <div class="bb-title">Chand Aushdhalaya</div>
+    <div class="bb-sub">Bulk enquiries · B2B wholesale</div>
+  </div>
+  <button class="btn-wa" onclick="window.open('https://wa.me/919999591429?text=Hello%20Chand%20Aushdhalaya%2C%20I%20am%20interested%20in%20bulk%20purchase%20of%20your%20Ayurvedic%20products.%20Please%20share%20pricing%20details.','_blank')">📲 WhatsApp Us</button>
+</div>
+
+<script>
+/* ═══════════════════════════════════
+   CONFIG
+═══════════════════════════════════ */
+const SHEET_CSV_URL = ''; // ← paste your Google Sheet CSV URL here
+
+const COL = { SR:'SR_NO', NAME:'PRODUCT_NAME', CAT:'CATEGORY', MOQ_QTY:'MOQ_QTY', MOQ_UNIT:'MOQ_UNIT', RATE:'RATE', RATE_UNIT:'RATE_UNIT', PACK_SIZES:'PACK_SIZES', NOTES:'NOTES' };
+
+/* ═══════════════════════════════════
+   CATEGORY CONFIG
+═══════════════════════════════════ */
+const CATS = [
+  {n:'Best Sellers', e:'⭐', c:'#C5A059', bg:'#FFF8DC', tx:'#7A5000', isBs:true},
+  {n:'All',          e:'🌿', c:'#2D5A27', bg:'#E6F4EC', tx:'#1A3A14'},
+  {n:'Asav-Arishta', e:'🏺', c:'#6B2D8B', bg:'#F5EDF9', tx:'#4A1A6B'},
+  {n:'Churna',       e:'🌾', c:'#9C6B00', bg:'#FFF8E0', tx:'#6B4400'},
+  {n:'Kadha',        e:'🫖', c:'#1B5E82', bg:'#E6F3FA', tx:'#0D3A52'},
+  {n:'Vati',         e:'💊', c:'#1E6B3A', bg:'#E6F4EC', tx:'#0D3A1E'},
+  {n:'Guggul',       e:'🔮', c:'#006D74', bg:'#E0F4F5', tx:'#003D42'},
+  {n:'Pishti-Parpati',e:'🌙',c:'#4A3A9C', bg:'#EEECF9', tx:'#2A1A7C'},
+  {n:'Ras-Rasayan',  e:'✨', c:'#8B1A4A', bg:'#F9E8F0', tx:'#5B0A2A'},
+  {n:'Bhasma',       e:'⚗️', c:'#5C3D1E', bg:'#F5EDDF', tx:'#3C1D0E'},
+  {n:'Loha',         e:'🔩', c:'#3A4A52', bg:'#EBF0F2', tx:'#1A2A32'},
+  {n:'Tail',         e:'💧', c:'#00558A', bg:'#E0EEF8', tx:'#003560'},
+  {n:'Miscellaneous',e:'🧪', c:'#3B6B24', bg:'#EBF5E3', tx:'#1B3B04'},
+];
+
+const CAT_MOQ = {
+  'Asav-Arishta':   {qty:'10 Bottles', pack:'500 ml / bottle', format:'Liquid / Fermented', packSizes:'500ml', notes:'Order in multiples of 10 bottles. Bulk rates available for 50+ bottles.'},
+  'Churna':         {qty:'1 Kg', pack:'As required', format:'Powder / Churna', packSizes:'100g · 250g · 500g · 1Kg', notes:'Supplied in food-grade pouches. Custom packing available.'},
+  'Kadha':          {qty:'1 Kg', pack:'As required', format:'Decoction / Kadha', packSizes:'500ml · 1L', notes:'Available loose or bottled format.'},
+  'Vati':           {qty:'1 Kg', pack:'As required', format:'Tablet / Vati', packSizes:'Strip · Bulk', notes:'Bulk strip packing available on request.'},
+  'Guggul':         {qty:'1 Kg', pack:'As required', format:'Tablet / Guggul', packSizes:'Strip · Bulk', notes:'Available loose or strip-packed tablets.'},
+  'Pishti-Parpati': {qty:'1 Kg', pack:'As required', format:'Pishti / Parpati', packSizes:'100g · 500g · 1Kg', notes:'Moisture sensitive — airtight packing standard.'},
+  'Ras-Rasayan':    {qty:'1 Kg', pack:'As required', format:'Ras / Rasayan', packSizes:'As required', notes:'Premium mineral formulations in airtight amber containers.'},
+  'Bhasma':         {qty:'1 Kg', pack:'As required', format:'Bhasma / Calx', packSizes:'10g · 25g · 100g · 1Kg', notes:'Fine powder — sealed glass or food-grade containers.'},
+  'Loha':           {qty:'1 Kg', pack:'As required', format:'Loha / Iron compound', packSizes:'As required', notes:'Iron-based classical formulations in tablet or powder form.'},
+  'Tail':           {qty:'10 Bottles', pack:'500 ml / bottle', format:'Oil / Tail', packSizes:'500ml', notes:'Order in multiples of 10 bottles. Bulk rates available.'},
+  'Miscellaneous':  {qty:'1 Kg', pack:'As required', format:'Various', packSizes:'As required', notes:'MOQ 1 Kg for most products. Jawahar Mohra by box only.'},
+};
+const PROD_OVERRIDES = {
+  'Jawahar Mohra': {qty:'1 Box', pack:'Per box', format:'Pishti-Parpati / Classical', packSizes:'1 Box', notes:'Premium classical cardiac formulation. Contact for box size and pricing.'},
+};
+
+const BEST_SELLERS = ['Jawahar Mohra'];
+
+/* ═══════════════════════════════════════════════════════
+   BILINGUAL AYURVEDIC TAG SYSTEM
+   TAGS[key] = { en (English), hi (Devanagari), bg, tx }
+   Grouped by Ayurvedic therapeutic system (Rogadhikar)
+═══════════════════════════════════════════════════════ */
+const TAGS = {
+  /* ── Jwara / Fever ── */
+  'jwara':         {en:'Jwara',           hi:'ज्वर',            bg:'#FFF0E0',tx:'#9C4500'},
+  /* ── Pachana / Digestive ── */
+  'agni':          {en:'Agnivardhana',    hi:'अग्निवर्धन',     bg:'#FFF8DC',tx:'#7A5000'},
+  'pachana':       {en:'Pachana',         hi:'पाचन',           bg:'#FFF8DC',tx:'#7A5000'},
+  'atisara':       {en:'Atisara',         hi:'अतिसार',         bg:'#E8F0FD',tx:'#1A3EA0'},
+  'grahani':       {en:'Grahani',         hi:'ग्रहणी',         bg:'#E8F0FD',tx:'#1A3EA0'},
+  'pravahika':     {en:'Pravahika',       hi:'प्रवाहिका',      bg:'#EBEEf9',tx:'#303880'},
+  'arsha':         {en:'Arsha',           hi:'अर्श',           bg:'#F0EBF9',tx:'#5A2090'},
+  'gulma':         {en:'Gulma',           hi:'गुल्म',          bg:'#FFF3E0',tx:'#BF5E00'},
+  'amlapitta':     {en:'Amlapitta',       hi:'अम्लपित्त',      bg:'#FDEEF4',tx:'#8B1A4A'},
+  'vibandha':      {en:'Vibandha',        hi:'विबन्ध',         bg:'#FFF3E0',tx:'#BF5E00'},
+  /* ── Vata / Musculoskeletal ── */
+  'amavata':       {en:'Amavata',         hi:'आमवात',          bg:'#E0F2F1',tx:'#006D5B'},
+  'sandhivata':    {en:'Sandhivata',      hi:'संधिवात',        bg:'#E0F4F5',tx:'#006070'},
+  'gridhrasi':     {en:'Gridhrasi',       hi:'गृध्रसी',        bg:'#E0F2F1',tx:'#006D5B'},
+  'vatavyadhi':    {en:'Vatavyadhi',      hi:'वातव्याधि',      bg:'#E6F4EC',tx:'#1B5E20'},
+  'pakshaghat':    {en:'Pakshaghat',      hi:'पक्षाघात',       bg:'#EEEBE8',tx:'#4E342E'},
+  /* ── Yakrit / Liver-Spleen ── */
+  'yakrit':        {en:'Yakrit Vikara',   hi:'यकृत विकार',     bg:'#F5FAE6',tx:'#4A7A20'},
+  'pliha':         {en:'Pliha Vikara',    hi:'प्लीहा विकार',   bg:'#EBF5E3',tx:'#2E5C14'},
+  'kamala':        {en:'Kamala',          hi:'कामला',          bg:'#FFFBE6',tx:'#C07A00'},
+  /* ── Rakta / Blood ── */
+  'pandu':         {en:'Pandu',           hi:'पाण्डु',         bg:'#FDEEF4',tx:'#8B1A4A'},
+  'raktapitta':    {en:'Raktapitta',      hi:'रक्तपित्त',      bg:'#FCE0EA',tx:'#8B1A4A'},
+  'raktashodhana': {en:'Raktashodhana',   hi:'रक्तशोधन',       bg:'#FDEEF4',tx:'#8B1A4A'},
+  /* ── Prameha / Diabetes ── */
+  'prameha':       {en:'Prameha',         hi:'प्रमेह',         bg:'#E6F4EC',tx:'#1A4D2E'},
+  'madhumeha':     {en:'Madhumeha',       hi:'मधुमेह',         bg:'#E6F4EC',tx:'#1A4D2E'},
+  /* ── Shwasa / Respiratory ── */
+  'kasa':          {en:'Kasa',            hi:'कास',            bg:'#E6F3FA',tx:'#0D3A52'},
+  'shwasa':        {en:'Shwasa',          hi:'श्वास',          bg:'#E0EEF8',tx:'#003560'},
+  'kshaya':        {en:'Kshaya',          hi:'क्षय',           bg:'#FFF0E0',tx:'#9C3000'},
+  /* ── Twacha / Skin ── */
+  'kushtha':       {en:'Kushtha',         hi:'कुष्ठ',          bg:'#FFF3E0',tx:'#BF4500'},
+  'vicharchika':   {en:'Vicharchika',     hi:'विचर्चिका',      bg:'#FFF3E0',tx:'#BF4500'},
+  'shwitra':       {en:'Shwitra',         hi:'श्वित्र',        bg:'#EEEBE8',tx:'#4E342E'},
+  /* ── Hridaya / Cardiac ── */
+  'hridaya':       {en:'Hridaya Daurb.',  hi:'हृदय दौर्बल्य', bg:'#FDE8E8',tx:'#B00020'},
+  'hridrog':       {en:'Hridroga',        hi:'हृद्रोग',        bg:'#FDE8E8',tx:'#B00020'},
+  /* ── Manas / Neurological ── */
+  'unmada':        {en:'Unmada',          hi:'उन्माद',         bg:'#EEECF9',tx:'#4A3A9C'},
+  'apasmara':      {en:'Apasmara',        hi:'अपस्मार',        bg:'#EEECF9',tx:'#4A3A9C'},
+  'smriti':        {en:'Smritishodhana',  hi:'स्मृतिशोधन',    bg:'#E8ECF9',tx:'#1A237E'},
+  'medhya':        {en:'Medhya',          hi:'मेध्य',          bg:'#E8ECF9',tx:'#1A237E'},
+  'vatanadi':      {en:'Vatanadi Vikara', hi:'वातनाड़ी विकार', bg:'#EEECF9',tx:'#2A1A7C'},
+  /* ── Mutra / Urinary ── */
+  'mutrakriccha':  {en:'Mutrakriccha',    hi:'मूत्रकृच्छ',     bg:'#FFFBE6',tx:'#C07A00'},
+  'ashmari':       {en:'Ashmari',         hi:'अश्मरी',         bg:'#F0EBF9',tx:'#5A2090'},
+  'mutraghata':    {en:'Mutraghata',      hi:'मूत्राघात',      bg:'#FFFBE6',tx:'#C07A00'},
+  /* ── Stri / Women's Health ── */
+  'pradara':       {en:'Pradara',         hi:'प्रदर',          bg:'#FCE0EA',tx:'#8B1A4A'},
+  'artava':        {en:'Artava Dushti',   hi:'आर्तव दुष्टि',   bg:'#FCC8DA',tx:'#7B0030'},
+  'striroga':      {en:'Stri Roga',       hi:'स्त्री रोग',     bg:'#FDEEF4',tx:'#8B1A4A'},
+  /* ── Rasayana / Rejuvenation ── */
+  'rasayana':      {en:'Rasayana',        hi:'रसायन',          bg:'#EBF5E3',tx:'#2E5C14'},
+  'balya':         {en:'Balya',           hi:'बल्य',           bg:'#EBF5E3',tx:'#2E5C14'},
+  'vajeekarana':   {en:'Vajeekarana',     hi:'वाजीकरण',        bg:'#F0EBF9',tx:'#5A2090'},
+  /* ── Others ── */
+  'shotha':        {en:'Shotha',          hi:'शोथ',            bg:'#E0F4F5',tx:'#003D42'},
+  'gandamala':     {en:'Gandamala',       hi:'गण्डमाला',       bg:'#E0F2F1',tx:'#004040'},
+  'bhagandara':    {en:'Bhagandara',      hi:'भगन्दर',         bg:'#EEEBE8',tx:'#4E342E'},
+  'krimi':         {en:'Krimi',           hi:'कृमि',           bg:'#F5FAE6',tx:'#4A7A20'},
+  'netra':         {en:'Netra Roga',      hi:'नेत्र रोग',      bg:'#E6F3FA',tx:'#0D3A52'},
+  'shirashoola':   {en:'Shira Shoola',    hi:'शिरःशूल',        bg:'#FDEEF4',tx:'#B00020'},
+  'vrana':         {en:'Vrana',           hi:'व्रण',           bg:'#EEEBE8',tx:'#4E342E'},
+  'kesha':         {en:'Kesha Roga',      hi:'केश रोग',        bg:'#F0EBF9',tx:'#5A2090'},
+  'sthaulya':      {en:'Sthaulya',        hi:'स्थौल्य',        bg:'#EBF5E3',tx:'#2E5C14'},
+};
+
+/* Returns tag object { en, hi, bg, tx } for a given key */
+function ucStyle(key){
+  return TAGS[key] || {en:key, hi:'', bg:'#EEE9E0', tx:'#6B5C44'};
+}
+
+/* ═══════════════════════════════════════════════════════
+   PER-PRODUCT TAG MAP (SR → array of TAGS keys)
+   Max 3 tags per product.
+   Based on authentic Ayurvedic Rogadhikar classification.
+═══════════════════════════════════════════════════════ */
+const TAG_MAP = {
+  /* ── ASAV-ARISHTA ── */
+  '001':['jwara','rasayana','balya'],
+  '002':['pachana','arsha','vibandha'],
+  '003':['vatavyadhi','apasmara','rasayana'],
+  '004':['hridrog','kasa','balya'],
+  '005':['pradara','artava','striroga'],
+  '006':['jwara','balya','rasayana'],
+  '007':['raktapitta','arsha','shotha'],
+  '008':['kasa','shwasa','kshaya'],
+  '009':['gulma','krimi','pachana'],
+  '010':['atisara','pravahika','jwara'],
+  '011':['kushtha','raktashodhana','vicharchika'],
+  '012':['mutrakriccha','ashmari','kasa'],
+  '013':['gulma','vatavyadhi','grahani'],
+  '014':['kshaya','kasa','shwasa'],
+  '015':['prameha','vatavyadhi','arsha'],
+  '016':['pradara','artava','pandu'],
+  '017':['kamala','yakrit','pliha'],
+  '018':['grahani','gulma','pandu'],
+  '019':['yakrit','pliha','amlapitta'],
+  '020':['hridrog','shotha','pliha'],
+  '022':['arsha','kamala','hridrog'],
+  '023':['kshaya','shwasa','prameha'],
+  '024':['grahani','pachana','atisara'],
+  '025':['pliha','kamala','pandu'],
+  '026':['pandu','yakrit','arsha'],
+  '027':['amavata','raktashodhana','prameha'],
+  '028':['medhya','rasayana','hridaya'],
+  '029':['ashmari','mutrakriccha','gandamala'],
+  /* ── GUGGUL ── */
+  '031':['gandamala','kushtha','raktashodhana'],
+  '032':['amavata','gulma','arsha'],
+  '033':['kushtha','shotha','pandu'],
+  '034':['prameha','mutrakriccha','mutraghata'],
+  '035':['shotha','pliha','sthaulya'],
+  '036':['amavata','sthaulya','artava'],
+  '037':['raktashodhana','sthaulya','kushtha'],
+  '038':['arsha','bhagandara','hridrog'],
+  '039':['amavata','shwasa','pandu'],
+  '040':['gridhrasi','bhagandara','arsha'],
+  '041':['vatavyadhi','hridrog','vicharchika'],
+  '042':['amavata','sandhivata','bhagandara'],
+  '043':['sandhivata','vatavyadhi','balya'],
+  '044':['sthaulya','madhumeha','prameha'],
+  '045':['hridaya','vatavyadhi','balya'],
+  /* ── VATI ── */
+  '047':['agni','pachana','gulma'],
+  '048':['arsha','vibandha','raktapitta'],
+  '049':['yakrit','pliha','hridrog'],
+  '050':['kasa','kshaya','raktapitta'],
+  '051':['arsha','pandu','agni'],
+  '052':['atisara','grahani','jwara'],
+  '053':['mutrakriccha','ashmari','pradara'],
+  '054':['gulma','vibandha','agni'],
+  '056':['vatanadi','medhya','pachana'],
+  '057':['medhya','apasmara','hridrog'],
+  '059':['hridrog','medhya','vatanadi'],
+  '060':['artava','striroga','shotha'],
+  '061':['kasa','shwasa','raktapitta'],
+  '062':['kasa','shwasa','agni'],
+  '063':['gulma','agni','pachana'],
+  '064':['jwara','atisara','pachana'],
+  '065':['agni','amlapitta','gulma'],
+  '066':['gulma','prameha','arsha'],
+  '067':['gulma','amlapitta','kamala'],
+  '068':['agni','pachana','kushtha'],
+  '069':['hridrog','medhya','vajeekarana'],
+  '070':['raktapitta','arsha','pradara'],
+  /* ── CHURNA ── */
+  '072':['vajeekarana','vatanadi','balya'],
+  '073':['amlapitta','vibandha','pachana'],
+  '074':['atisara','grahani','kasa'],
+  '075':['pravahika','atisara','grahani'],
+  '076':['pradara','raktapitta','striroga'],
+  '077':['atisara','pravahika','gulma'],
+  '078':['kasa','grahani','agni'],
+  '079':['gulma','vibandha','agni'],
+  '080':['vibandha','agni','balya'],
+  '081':['pradara','striroga','krimi'],
+  '082':['pravahika','raktapitta','atisara'],
+  '083':['amavata','gridhrasi','shotha'],
+  '084':['kasa','kshaya','agni'],
+  '085':['agni','gulma','arsha'],
+  '086':['agni','pachana','gulma'],
+  '087':['unmada','apasmara','vatanadi'],
+  '088':['unmada','apasmara','medhya'],
+  '089':['kasa','kshaya','raktapitta'],
+  '090':['jwara','agni','yakrit'],
+  '091':['agni','gulma','pachana'],
+  '092':['kasa','shwasa','vatavyadhi'],
+  '093':['prameha','pandu','kushtha'],
+  '094':['vatavyadhi','kasa','shwasa'],
+  '095':['vatanadi','balya','rasayana'],
+  '096':['yakrit','kasa','kamala'],
+  '097':['amlapitta','agni','gulma'],
+  '098':['vatavyadhi','amlapitta','kasa'],
+  '099':['gulma','agni','pliha'],
+  '100':['grahani','agni','hridrog'],
+  '101':['kasa','pachana','yakrit'],
+  '102':['vajeekarana','balya','rasayana'],
+  '103':['vajeekarana','vatanadi','balya'],
+  '104':['kushtha','shwitra','amavata'],
+  '105':['gulma','vibandha','krimi'],
+  /* ── KADHA ── */
+  '107':['vatavyadhi','jwara','shotha'],
+  '108':['yakrit','pliha','shotha'],
+  '109':['kushtha','amavata','shotha'],
+  '110':['amavata','kasa','vatavyadhi'],
+  /* ── PISHTI-PARPATI ── */
+  '111':['hridaya','medhya','raktapitta'],
+  '112':['kasa','kshaya','hridaya'],
+  '113':['hridaya','amlapitta','balya'],
+  '114':['atisara','pandu','amlapitta'],
+  '115':['amlapitta','mutrakriccha','ashmari'],
+  '116':['hridaya','raktapitta','balya'],
+  '117':['vajeekarana','kasa','kshaya'],
+  '118':['raktapitta','arsha','pradara'],
+  '119':['medhya','hridaya','balya'],
+  '120':['hridaya','balya','medhya'],
+  '121':['jwara','arsha','shotha'],
+  '263':['hridaya','hridrog','balya'],
+  /* ── RAS-RASAYAN ── */
+  '122':['grahani','agni','vibandha'],
+  '123':['agni','pachana','vibandha'],
+  '124':['jwara','kasa','atisara'],
+  '125':['vibandha','gulma','pachana'],
+  '126':['amlapitta','agni','gulma'],
+  '127':['jwara','kasa','agni'],
+  '128':['gulma','vibandha','hridrog'],
+  '129':['atisara','pravahika','pachana'],
+  '130':['kasa','raktapitta','agni'],
+  '131':['jwara','agni','balya'],
+  '134':['kasa','shwasa','vatanadi'],
+  '135':['amlapitta','vatanadi','agni'],
+  '136':['shirashoola','vatanadi','vatavyadhi'],
+  '140':['arsha','vibandha','agni'],
+  '141':['agni','gandamala','amavata'],
+  '142':['pradara','artava','striroga'],
+  '143':['jwara','atisara','vatanadi'],
+  '144':['grahani','atisara','arsha'],
+  '145':['gulma','pachana','balya'],
+  '146':['jwara','pachana','balya'],
+  '147':['shwasa','kasa','shotha'],
+  '148':['jwara','prameha','vatanadi'],
+  '149':['amavata','atisara','agni'],
+  '150':['kushtha','amavata','bhagandara'],
+  '151':['grahani','yakrit','pliha'],
+  '152':['atisara','jwara','arsha'],
+  '153':['hridrog','vatavyadhi','jwara'],
+  '154':['hridrog','arsha','gulma'],
+  '155':['jwara','pravahika','pakshaghat'],
+  '156':['krimi','pandu','shotha'],
+  '157':['kushtha','amavata','hridrog'],
+  '158':['prameha','arsha','kamala'],
+  '159':['pradara','vajeekarana','prameha'],
+  '160':['vajeekarana','balya','rasayana'],
+  '161':['kasa','shwasa','amlapitta'],
+  '162':['amlapitta','medhya','mutrakriccha'],
+  '163':['amlapitta','medhya','arsha'],
+  '164':['amlapitta','raktapitta','arsha'],
+  '165':['amavata','pakshaghat','vatavyadhi'],
+  '166':['vatavyadhi','grahani','apasmara'],
+  '167':['pakshaghat','amavata','gridhrasi'],
+  '168':['kasa','shwasa','vatavyadhi'],
+  '169':['pradara','artava','amlapitta'],
+  '170':['artava','striroga','vatavyadhi'],
+  '171':['gulma','arsha','pliha'],
+  '173':['smriti','medhya','apasmara'],
+  '174':['vajeekarana','vatanadi','balya'],
+  '175':['amlapitta','raktapitta','pachana'],
+  '176':['hridaya','medhya','raktapitta'],
+  '179':['yakrit','pliha','gulma'],
+  '180':['pakshaghat','vatanadi','vatavyadhi'],
+  '181':['unmada','pakshaghat','hridrog'],
+  '182':['shwasa','kasa','vatanadi'],
+  '183':['apasmara','pakshaghat','vatavyadhi'],
+  '184':['shwasa','pakshaghat','jwara'],
+  '185':['jwara','hridrog','medhya'],
+  '186':['prameha','pandu','amavata'],
+  '264':['amavata','shotha','vatavyadhi'],
+  '265':['vatavyadhi','kasa','pakshaghat'],
+  /* ── BHASMA ── */
+  '187':['prameha','shwasa','apasmara'],
+  '188':['gulma','amlapitta','grahani'],
+  '189':['jwara','shirashoola','agni'],
+  '190':['kamala','prameha','netra'],
+  '191':['agni','pachana','balya'],
+  '192':['gulma','amlapitta','kushtha'],
+  '193':['prameha','pliha','netra'],
+  '194':['kshaya','kasa','raktapitta'],
+  '195':['kasa','kshaya','vajeekarana'],
+  '196':['pandu','kamala','pliha'],
+  '197':['kshaya','shwasa','hridrog'],
+  '198':['prameha','pandu','yakrit'],
+  '199':['grahani','gulma','yakrit'],
+  '200':['atisara','amlapitta','yakrit'],
+  '201':['pradara','kshaya','prameha'],
+  '202':['kshaya','kasa','vajeekarana'],
+  '203':['rasayana','balya','pandu'],
+  '204':['sandhivata','prameha','agni'],
+  '205':['ashmari','mutrakriccha','mutraghata'],
+  '207':['vajeekarana','balya','vatanadi'],
+  '208':['prameha','netra','vatavyadhi'],
+  '209':['kasa','shwasa','kushtha'],
+  /* ── LOHA ── */
+  '210':['yakrit','mutrakriccha','gulma'],
+  '211':['yakrit','pliha','amavata'],
+  '212':['pandu','kamala','amlapitta'],
+  '213':['pandu','agni','pliha'],
+  '214':['pandu','pliha','amavata'],
+  '215':['krimi','atisara','kasa'],
+  '216':['pandu','agni','balya'],
+  '217':['pradara','striroga','agni'],
+  '218':['pliha','yakrit','pandu'],
+  '219':['pandu','kshaya','kasa'],
+  '220':['pandu','shotha','balya'],
+  '221':['amlapitta','gulma','agni'],
+  '222':['jwara','yakrit','pliha'],
+  '223':['yakrit','pliha','shotha'],
+  '224':['kshaya','pandu','prameha'],
+  '225':['pandu','kamala','yakrit'],
+  '226':['yakrit','pliha','kamala'],
+  /* ── TAIL ── */
+  '227':['arsha','vatavyadhi','balya'],
+  '228':['vatavyadhi','sandhivata','shirashoola'],
+  '229':['pakshaghat','vatavyadhi','sandhivata'],
+  '230':['amavata','vatavyadhi','balya'],
+  '231':['sandhivata','shirashoola','vatavyadhi'],
+  '232':['sandhivata','pakshaghat','vatavyadhi'],
+  '233':['kushtha','shwitra','vicharchika'],
+  '234':['kushtha','shotha','amavata'],
+  '235':['vatanadi','sandhivata','balya'],
+  '236':['pakshaghat','vatavyadhi','sandhivata'],
+  '237':['raktapitta','kshaya','apasmara'],
+  '238':['jwara','kasa','kushtha'],
+  '239':['jwara','raktapitta','vatavyadhi'],
+  '240':['vrana','kushtha','vicharchika'],
+  '241':['shirashoola','kasa','shwasa'],
+  '242':['prameha','medhya','rasayana'],
+  '243':['kesha','shirashoola','vatanadi'],
+  '244':['shotha','kamala','pliha'],
+  /* ── MISCELLANEOUS ── */
+  '245':['jwara','raktapitta','kamala'],
+  '246':['amavata','prameha','shwasa'],
+  '247':['kushtha','balya','vajeekarana'],
+  '248':['amavata','kshaya','ashmari'],
+  '249':['shwasa','kasa','agni'],
+  '250':['kushtha','bhagandara','vajeekarana'],
+  '253':['prameha','agni','medhya'],
+  '254':['agni','pachana','rasayana'],
+  '255':['vatanadi','shwasa','balya'],
+  '256':['rasayana','balya','agni'],
+  '257':['pandu','ashmari','mutrakriccha'],
+  '258':['krimi','kushtha','agni'],
+  '259':['vibandha','krimi','kesha'],
+  '260':['grahani','pandu','ashmari'],
+  '261':['amavata','kshaya','balya'],
+  '262':['amavata','kshaya','rasayana'],
+};
+
+function extractUC(rog, ind, sr){
+  if(TAG_MAP[sr]) return TAG_MAP[sr];
+  return ['agni'];
+}
+
+/* ═══════════════════════════════════
+   PRODUCTS
+═══════════════════════════════════ */
+const P=[
+  {sr:'001',n:'Amritarishta',hi:'अमृतारिष्ट',cat:'Asav-Arishta',ind:'Fever & Immunity',rog:'Destroys all types of fever. Highly effective in all dosha-aggravated fevers.',rog_hi:'सभी प्रकार के बुखार को नष्ट करता है।'},
+  {sr:'002',n:'Abhayarishta',hi:'अभयारिष्ट',cat:'Asav-Arishta',ind:'Digestive',rog:'Abdominal disease, digestive tract, malodorous stool, hemorrhoids.',rog_hi:'उदर रोग, पाचक, मल रोग नाशक।'},
+  {sr:'003',n:'Ashwagandharishta',hi:'अश्वगंधारिष्ट',cat:'Asav-Arishta',ind:'Heart & Nerve',rog:'Fainting, epilepsy, piles, flatulence, vata disorders.',rog_hi:'मूर्छा, अर्श, मिरगी, वातज रोग नाशक।'},
+  {sr:'004',n:'Arjunarishta',hi:'अर्जुनारिष्ट',cat:'Asav-Arishta',ind:'Heart & Nerve',rog:'Heart and lung diseases.',rog_hi:'हृदय तथा फेफड़ों के रोगों को नष्ट करता है।'},
+  {sr:'005',n:'Ashokarishta',hi:'अशोकारिष्ट',cat:'Asav-Arishta',ind:"Women's Health",rog:'Menorrhagia, fever, dysentery, loss of appetite, swelling, leucorrhea.',rog_hi:'रक्त प्रदर, ज्वर, मंदाग्नि, सूजन को नष्ट करता है।'},
+  {sr:'006',n:'Arvindasava',hi:'अरविन्दासव',cat:'Asav-Arishta',ind:'Fever & Immunity',rog:'Childhood diseases, immunity, strength, planetary defects.',rog_hi:'बाल रोग नाशक, बल पुष्टि, ग्रह दोष नाशक।'},
+  {sr:'007',n:'Usirasava',hi:'उसिरसवा',cat:'Asav-Arishta',ind:'Skin & Blood',rog:'Hematemesis, gonorrhea, piles, inflammation, blood disorders.',rog_hi:'रक्तपित्त, प्रमेह, अर्श, शोथ रोग नाशक।'},
+  {sr:'008',n:'Kankasava',hi:'कनकासवा',cat:'Asav-Arishta',ind:'Respiratory',rog:'Cough, asthma, tuberculosis, chronic fever, blood pressure.',rog_hi:'खांसी, दमा, टीबी, पुराना बुखार, ब्लड प्रेशर।'},
+  {sr:'009',n:'Kumaryasava',hi:'कुमार्यासव',cat:'Asav-Arishta',ind:'Digestive',rog:'Stomach ailments, colic, worms, helminthic disorders.',rog_hi:'उदर रोग, शूल, गुल्म कृमि विकार।'},
+  {sr:'010',n:'Kutjarishta',hi:'कुटजारिष्ट',cat:'Asav-Arishta',ind:'Digestive',rog:'Fever, digestion, diarrhea, dysentery, stomach issues, mucus.',rog_hi:'ज्वर, पाचन, दस्त, पेट के रोग, आंव।'},
+  {sr:'011',n:'Khadirarishta',hi:'खदिरारिष्ट',cat:'Asav-Arishta',ind:'Skin & Blood',rog:'Leprosy, skin issues, boils, skin allergy, itching.',rog_hi:'कुष्ठ रोग, त्वचा की समस्याएं, फोड़े, खुजली।'},
+  {sr:'012',n:'Chandnasava',hi:'चंदनासव',cat:'Asav-Arishta',ind:'Kidney & Urinary',rog:'Urine retention, kidney stone, heat, cough, low appetite.',rog_hi:'पेशाब रुकना, पथरी, गर्मी, खांसी, भूख की कमी।'},
+  {sr:'013',n:'Dashmularishta',hi:'दशमूलारिष्ट',cat:'Asav-Arishta',ind:'Digestive',rog:'Colic, loss of appetite, cough, fistula, vata, diabetes, all abdominal diseases.',rog_hi:'संग्रहणी, अरुचि, शूल, श्वास, कास, भगंदर, वातव्याधि।'},
+  {sr:'014',n:'Draksharishta',hi:'द्राक्षारिष्ट',cat:'Asav-Arishta',ind:'Respiratory',rog:'Chest injury, tuberculosis, cough, breathing and throat diseases, liver.',rog_hi:'उर:क्षत, क्षय, कास, श्वास और गले के रोगों को नष्ट करता है।'},
+  {sr:'015',n:'Devdavaryadhrishta',hi:'देवदावयार्द्रष्टा',cat:'Asav-Arishta',ind:'Diabetes',rog:'Incurable diabetes, vata disease, hemorrhoids, dysuria, dysentery, leprosy.',rog_hi:'असाध्य प्रमेह, वातरोग, ग्रहणीरोग, अर्श, मूत्रकृच्छ्र।'},
+  {sr:'016',n:'Patrangasava',hi:'पत्रांगासव',cat:'Asav-Arishta',ind:"Women's Health",rog:'Leucorrhea white and blood, fever, swelling, dysentery, anorexia, menstrual disorders.',rog_hi:'श्वेत और रक्त प्रदर, ज्वर, पांडु, शोथ, मंदाग्नि।'},
+  {sr:'017',n:'Parpatadhyarishta',hi:'पर्पटाद्यरिष्टम्',cat:'Asav-Arishta',ind:'Liver & Spleen',rog:'Dysentery, jaundice, liver enlargement, spleen disorders, blood disorders, all fevers.',rog_hi:'उदर रोग, पांडु, गुल्म, कामला, यकृत की वृद्धि, शोथ।'},
+  {sr:'018',n:'Pipalyasava',hi:'पिपल्यासवा',cat:'Asav-Arishta',ind:'Digestive',rog:'Tuberculosis, gulma, stomach diseases, weakness, constipation, diarrhea, anaemia.',rog_hi:'क्षय, गुल्म, उदर के रोग, कृशता, ग्रहणी, पांडु।'},
+  {sr:'019',n:'Punarnavasava',hi:'पुनर्नवसव',cat:'Asav-Arishta',ind:'Liver & Spleen',rog:'Acidity, gulma, oedema, spleen, liver disease, all difficult diseases.',rog_hi:'अम्लपित्त, गुलमा, उदारा, सोथा, प्लिहा, यकृत रोग।'},
+  {sr:'020',n:'Punarnavarishta',hi:'पुनर्नवारिष्ट',cat:'Asav-Arishta',ind:'Heart & Nerve',rog:'Heart disease, oedema, spleen enlargement, fistula, cough, asthma, leprosy.',rog_hi:'हृदयरोग, पांडु, सोथा, प्लिहवृद्धि, भ्रम, भगंदर, कासा।'},
+  {sr:'022',n:'Drakshasava',hi:'द्राक्षासव',cat:'Asav-Arishta',ind:'Digestive',rog:'Piles, oedema, heart disease, jaundice, fistula, abdominal disease, worms, fever.',rog_hi:'अर्श, शोथ, अरुचि, हृदयरोग, पांडु, रक्तपित्त, भगंदर।'},
+  {sr:'023',n:'Babularishta',hi:'बबुलारिष्ट',cat:'Asav-Arishta',ind:'Respiratory',rog:'Tuberculosis, leprosy, diarrhoea, diabetes, asthma, cough.',rog_hi:'क्षय, कुष्ठ, अतिसार, प्रमेह, श्वास और खांसी को नष्ट करता है।'},
+  {sr:'024',n:'Mustakarishta',hi:'मुस्तकारिष्ट',cat:'Asav-Arishta',ind:'Digestive',rog:'Indigestion, poor digestion, agnimandya, grahani, dysentery.',rog_hi:'अजीर्ण, अग्निमांद्य, ग्रहणी।'},
+  {sr:'025',n:'Rohitakarishta',hi:'रोहितकारिष्ट',cat:'Asav-Arishta',ind:'Liver & Spleen',rog:'Abdominal pain, spleen enlargement, jaundice, leprosy, inflammation, anaemia.',rog_hi:'सभी प्रकार की उदर की वेदना, प्लीहाभ, गुल्म, कामला, कुष्ठ।'},
+  {sr:'026',n:'Lohasava',hi:'लोहासवा',cat:'Asav-Arishta',ind:'Anaemia',rog:'Pandu, anaemia, stomach diseases, piles, leprosy, spleen, cough, fistula, heart diseases.',rog_hi:'पांडु, शोथ, गुरुम, उदर के रोग, अर्श की पीड़ा, कुष्ठ।'},
+  {sr:'027',n:'Sarivadyasava',hi:'सारिवाद्यासव',cat:'Asav-Arishta',ind:'Skin & Blood',rog:'Vatarakta, diabetes, gonorrhea, fistula, blood formation, skin, debility.',rog_hi:'वातरक्त, मेहा, प्रमेह पीड़ाका, उपदमशा, भगंदर।'},
+  {sr:'028',n:'Saraswatarishta',hi:'सारस्वतारिष्ट',cat:'Asav-Arishta',ind:'Heart & Nerve',rog:'Increases age, memory, strength; nerve tonic; beneficial for heart; excellent rasayan.',rog_hi:'आयु, वीर्य, स्मरण शक्ति, धारणाशक्ति, बल तथा कांति को बढ़ाता है।'},
+  {sr:'029',n:'Vidangarishta',hi:'विडंगारिष्ट',cat:'Asav-Arishta',ind:'Kidney & Urinary',rog:'Urustambha, kidney stone, gonorrhea, fistula, goiter, urinary disorders.',rog_hi:'उरुस्तंभ, पथरी, प्रमेह, प्रत्यस्थिला, भगंदर, गंडमाला।'},
+  {sr:'031',n:'Kanchnar Guggul',hi:'कांचनार गुग्गुल',cat:'Guggul',ind:'Skin & Blood',rog:'Goiter, gland swelling, thyroid, neck glands.',rog_hi:'यह गंडमाला में बहुत लाभदायक है।'},
+  {sr:'032',n:'Yograj Guggul',hi:'योगराज गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Rheumatism, abdominal tumors, vata, flatulence, hemorrhoids, arthritis.',rog_hi:'आमवात, गुल्म, उदर रोग, आनाह और अर्श को विनष्ट करता है।'},
+  {sr:'033',n:'Kaishore Guggul',hi:'कैशोर गुग्गुल',cat:'Guggul',ind:'Skin & Blood',rog:'Leprosy, tumors, swelling, abdominal diseases, anaemia, skin disorders.',rog_hi:'कुष्ट, गुल्म, शोथ, उदर रोग, पांडुरोगों को नष्ट करता है।'},
+  {sr:'034',n:'Gokshradi Guggul',hi:'गोक्षुरादि गुग्गुलु',cat:'Guggul',ind:'Diabetes',rog:'Diabetes, dysuria, urinary retention, kidney, UTI.',rog_hi:'प्रमेह, मूत्रकृच्छ्र और मूत्राघात में प्रयोग करते हैं।'},
+  {sr:'035',n:'Punarnavadi Guggul',hi:'पुनर्नवादि गुग्गुल',cat:'Guggul',ind:'Liver & Spleen',rog:'Oedema, abdominal diseases, anaemia, obesity, spleen, liver, phlegm disorders.',rog_hi:'शोथ, उदर रोग, पांडुरोग, स्थौल्य, प्रसेक तथा जत्रुमें कफ के रोगों में।'},
+  {sr:'036',n:'Mahayograj Guggul',hi:'महायोगराज गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Rheumatic diseases, vata, obesity, leprosy, female disorders, amenorrhea.',rog_hi:'वातरोगों, मेदोवृद्धि, कुष्ट तथा अनार्तव पीड़िता आदि स्त्री रोगों में।'},
+  {sr:'037',n:'Shudh Guggul',hi:'शुद्ध गुग्गुल',cat:'Guggul',ind:'Skin & Blood',rog:'Purifies blood, lowers cholesterol, overall health, skin.',rog_hi:'खून साफ करता है, कोलेस्ट्रॉल कम करता है।'},
+  {sr:'038',n:'Saptavishanti Guggul',hi:'सप्तविशांति गुग्गुल',cat:'Guggul',ind:'Digestive',rog:'Hemorrhoids, piles, fistula, heart and rib pain, anus and urethra disorders.',rog_hi:'बवासीर, नासूर, हृदय और पसली के दर्द, गुदामार्ग और मूत्रनली के विकार।'},
+  {sr:'039',n:'Singhnad Guggul',hi:'सिंघनाद गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Rheumatic diseases, cough, itching, anaemia, intractable asthma.',rog_hi:'वातरोग, कफरोग, खज्जता, पांडुता, दुर्जय स्वांस में प्रयोग किया जाता है।'},
+  {sr:'040',n:'Triphaladi Guggul',hi:'त्रिफलादि गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Sciatica, anal fistula, swelling, hemorrhoids.',rog_hi:'वातशूल, भगंदर, सूजन, बवासीर आदि रोग शीघ्र अच्छे हो जाते हैं।'},
+  {sr:'041',n:'Triyodshang Guggul',hi:'त्रियोदशांग गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Vata and Kapha diseases, heart numbness, bone fractures, eczema.',rog_hi:'वात तथा कफजन्य रोग, हृदय की स्तब्धता, योनिदोष, अस्तिभग्न।'},
+  {sr:'042',n:'Rasnadi Guggul',hi:'रास्नादि गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Rheumatism, arthritis, ear disease, headache, fistula.',rog_hi:'आमवात, गठिया, संधिवात, कर्णरोग, शिरोरोग, नासूर तथा भगंदर में।'},
+  {sr:'043',n:'Abha Guggul',hi:'आभा गुग्गुल',cat:'Guggul',ind:'Joint & Vata',rog:'Bone healing, fracture repair, pain relief, joint pain.',rog_hi:'यह भग्न संधानकारक व पीड़ानाशक उत्तम योग है।'},
+  {sr:'044',n:'Medohar Guggul',hi:'मेदोहर गुग्गुल',cat:'Guggul',ind:'Diabetes',rog:'Obesity, high cholesterol, improves metabolism, diabetes, weight management.',rog_hi:'मोटापा, उच्च कोलेस्ट्रॉल को नियंत्रित करता है।'},
+  {sr:'045',n:'Lakshadi Guggul',hi:'लाक्षादि गुग्गुल',cat:'Guggul',ind:'Heart & Nerve',rog:'Chest injuries, heart disease, general debility, vata disorders.',rog_hi:'उरक्षत, हृदय रोग, धातुक्षीणता, वात-विकार के रोगों में।'},
+  {sr:'047',n:'Agnitundi Vati',hi:'अग्नितुण्डी वटी',cat:'Vati',ind:'Digestive',rog:'Agnimandya, poor digestion, digestive fire, appetite.',rog_hi:'अग्निमांद्य को नष्ट करती है।'},
+  {sr:'048',n:'Arshodhani Vati',hi:'अर्शोधनी वटी',cat:'Vati',ind:'Digestive',rog:'Laxative, carminative, hemostatic, piles, constipation.',rog_hi:'यह दस्तावर, वायुनाशक और रक्तरोधक है।'},
+  {sr:'049',n:'Arogyavardhini Vati',hi:'आरोग्यवर्धिनी वटी',cat:'Vati',ind:'Liver & Spleen',rog:'Digestion, liver, spleen, uterus, heart diseases, skin.',rog_hi:'उत्तम पचन, दीपन, यकृत, प्लीहा, गर्भाशय, हृदय के रोग में उपयोगी।'},
+  {sr:'050',n:'Eladi Vati',hi:'एलादी वटी',cat:'Vati',ind:'Respiratory',rog:'Dry cough, consumptive cough, hemoptysis, fever, vomiting, hoarseness.',rog_hi:'सूखी खांसी, क्षय की खांसी, रक्तपित्त, बुखार, वमन, स्वरभेद।'},
+  {sr:'051',n:'Kankanyan Vati',hi:'कनकन्यान वटी',cat:'Vati',ind:'Digestive',rog:'Bloody and vaadi hemorrhoids, piles, agnimandya, anaemia.',rog_hi:'खूनी और वादी बवासीर, अग्निमांद्य तथा पांडु आदि रोगों को नष्ट करता है।'},
+  {sr:'052',n:'Kutja Vati',hi:'कुटज वटी',cat:'Vati',ind:'Digestive',rog:'Diarrhea, dysentery, fever with loose stools.',rog_hi:'अतिसार, ग्रहणी और ज्वर में जब पतले दस्त आते हों।'},
+  {sr:'053',n:'Chandra Prabha Vati',hi:'चन्द्र प्रभा वटी',cat:'Vati',ind:'Kidney & Urinary',rog:'Frequent urination, leucorrhea, kidney stones, fistula, anaemia, hemorrhoids, eye diseases.',rog_hi:'बहुमूत्र, श्वेतप्रदर, वीर्यदोष, मूत्राघात, अश्मरी, भगंदर, अंडवृद्धि।'},
+  {sr:'054',n:'Chitrakadi Vati',hi:'चित्रकादि वटी',cat:'Vati',ind:'Digestive',rog:'Gas, abdominal pain, constipation, reduced urination, flatulence.',rog_hi:'पेट में वायु या कफ का प्रकोप होना, उदार शूल, विबंध, पेशाब काम होना।'},
+  {sr:'056',n:'Khadiradi Vati',hi:'खदिरादि वटी',cat:'Vati',ind:'Heart & Nerve',rog:'Hoarseness, dental diseases, tongue and palate disorders, dry mouth.',rog_hi:'स्वरभंग, दंत या ओष्ठ रोग, जिह्वा और तालु, मुंह सूखना।'},
+  {sr:'057',n:'Brahmi Vati',hi:'ब्राह्मी वटी',cat:'Vati',ind:'Heart & Nerve',rog:'Memory, intelligence, nervous system, heart disease, epilepsy, hysteria, fainting.',rog_hi:'स्मरण-शक्ति तथा बुद्धि को बढ़ाने में, चेतना केंद्र, हृदय के रोग।'},
+  {sr:'059',n:'Prabhakar Vati',hi:'प्रभाकर वटी',cat:'Vati',ind:'Heart & Nerve',rog:'Brain confusion, dizziness, heart disease, angina, insomnia, weakness.',rog_hi:'मस्तिष्क में भ्रम, चक्कर आना, हृदय रोग, हृदयशूल, बल-वीर्य की वृद्धि।'},
+  {sr:'060',n:'Raja Pravartni Vati',hi:'राजप्रवर्तिनी वटी',cat:'Vati',ind:"Women's Health",rog:'Lower back and pelvic pain, burning in hands and feet, menstrual disorders.',rog_hi:'कमर और पेड़ू में दर्द, हाथ-पैर तथा तलुओं में जलन होना, हरारत रहना।'},
+  {sr:'061',n:'Lavangadi Vati',hi:'लवंगादि वटी',cat:'Vati',ind:'Respiratory',rog:'Cough, headache, chest pain, yellow phlegm, mouth ulcers, chronic cough.',rog_hi:'खांसी, शिर में दर्द, छाती में दर्द, पीले कफ का टुकड़ा निकलना।'},
+  {sr:'062',n:'Vyoshadi Vati',hi:'व्योषादि वटी',cat:'Vati',ind:'Respiratory',rog:'Cold, cough, nasal congestion, runny nose, headache, loss of appetite.',rog_hi:'सर्दी-जुखाम होना, पीनस, नजला, शिर भरी रहना, भूख नहीं लगना।'},
+  {sr:'063',n:'Shankh Vati',hi:'शंख वटी',cat:'Vati',ind:'Digestive',rog:'Flatulence, abdominal cramps, colic, heaviness or pain in abdomen.',rog_hi:'जन्य अफरा, उदरशूल, शूल और उदर में भारीपन या वेदना होने पर।'},
+  {sr:'064',n:'Sanjivni Vati',hi:'संजीवनी वटी',cat:'Vati',ind:'Fever & Immunity',rog:'Fever, restlessness, headache, stomach ache, diarrhea, immunity.',rog_hi:'ज्वर की गर्मी, बेचैनी, शिर में दर्द, पेट में दर्द, दस्त काम आना।'},
+  {sr:'065',n:'Lehsunadi Vati',hi:'लेहसुनादि वटी',cat:'Vati',ind:'Digestive',rog:'Indigestion, flatulence, stomach pain, dizziness, sour belching, bloating.',rog_hi:'मंदाग्नि, उदर वायु, पेट दर्द, चक्कर आना, खट्टी डकारें, पेट फूलना।'},
+  {sr:'066',n:'Mahashankh Vati',hi:'महाशंख वटी',cat:'Vati',ind:'Digestive',rog:'Agnimandya, piles, diabetes, fistula, spleen, kidney stone, asthma, heart, worms.',rog_hi:'अग्निमांद्य, बवासीर, ग्रहणी, कुष्ठ, मेद, मधुमेह, भगंदर, तिल्ली, पथरी।'},
+  {sr:'067',n:'Shoolvarjni Vati',hi:'शूलवर्जनी वटी',cat:'Vati',ind:'Digestive',rog:'Eight types of colic, splenomegaly, dysentery, fever, acidity, rheumatism, jaundice.',rog_hi:'आठ प्रकार के उदरशूल, प्लीहावृद्धि, पेचिश, ज्वर, अम्लपित्त, गठिया।'},
+  {sr:'068',n:'Gandhak Vati',hi:'गंधक वटी',cat:'Vati',ind:'Digestive',rog:'Digestion, indigestion, dyspepsia, skin.',rog_hi:'दीपन, पचन, तथा अजीर्ण रोगो को नष्ट करता है।'},
+  {sr:'069',n:'Makradhwaj Vati',hi:'मकरध्वज वटी',cat:'Vati',ind:'Heart & Nerve',rog:'Heart, brain, respiratory, diabetes, premature ejaculation, thin semen.',rog_hi:'हृदय, मस्तिष्क, वातवाहिनी, प्रमेह, शीघ्रपतन, वीर्य का पतलापन।'},
+  {sr:'070',n:'Kutjadi Vati',hi:'कुटजादि वटी',cat:'Vati',ind:'Skin & Blood',rog:'Bleeding disorders, piles, hemorrhoids, intractable menstrual bleeding.',rog_hi:'रक्तपित्त, वादी और खुनी बवासीर, असाध्य रक्तप्रदर।'},
+  {sr:'072',n:'Ashwagandha Churna',hi:'अश्वगंधा चूर्ण',cat:'Churna',ind:'Heart & Nerve',rog:'Seminal debility, thin semen, erectile dysfunction, premature ejaculation.',rog_hi:'वीर्यविकार, वीर्य का पतलापन, शिथिलता, शीघ्रपतन, प्रमेह।'},
+  {sr:'073',n:'Avipattikar Churna',hi:'अविपत्तिकर चूर्ण',cat:'Churna',ind:'Digestive',rog:'Cleanses bowels, biliary disorders, constipation, acidity.',rog_hi:'दस्त को साफ करना, पैत्तिक विकारों के लिए तथा कब्जियत को दूर करता है।'},
+  {sr:'074',n:'Kapishthatak Churna',hi:'कपिष्ठतक चूर्ण',cat:'Churna',ind:'Digestive',rog:'Diarrhea, duodenal ulcers, tuberculosis, abdominal tumors, cough, asthma, hiccups.',rog_hi:'अतिसार, ग्रहणी, छय, गुल्म, गले का रोग, कास, श्वास, अरुचि।'},
+  {sr:'075',n:'Gangadhar Churna',hi:'गंगाधर चूर्ण',cat:'Churna',ind:'Digestive',rog:'Dysentery, diarrhea, malabsorption disorders.',rog_hi:'प्रवाहिका, अतिसार, और संग्रहणी रोग नष्ट होते हैं।'},
+  {sr:'076',n:'Chandnadi Churna',hi:'चंदनादि चूर्ण',cat:'Churna',ind:"Women's Health",rog:'Menorrhagia, dysentery with blood, vaginal disorders, leucorrhea.',rog_hi:'रक्तप्रदर, रक्तातिसार, बालकों के आगंतुक दोष, योनिदोष।'},
+  {sr:'077',n:'Jatiphaladi Churna',hi:'जातिफलादि चूर्ण',cat:'Churna',ind:'Digestive',rog:'Diarrhea, dysentery, cholera, indigestion, colic, rhinitis, Vata-Kapha disorders.',rog_hi:'अतिसार, आमांश, पेट की मरोड़, हैजा, अपचन, शूल, पीनस।'},
+  {sr:'078',n:'Talisadi Churna',hi:'तालिसादि चूर्ण',cat:'Churna',ind:'Respiratory',rog:'Dry cough, chronic fever, dysentery, loss of appetite, impaired digestion.',rog_hi:'सुखी खांसी, जीर्ण ज्वर, संग्रहणी, अरुचि और पाचन शक्ति की कमी।'},
+  {sr:'079',n:'Narayan Churna',hi:'नारायण चूर्ण',cat:'Churna',ind:'Digestive',rog:'Abdominal diseases, diarrhea, constipation, bloating, foul stools, loss of appetite.',rog_hi:'उदर रोग, दस्त कब्ज, पेट में वायु भर जाना, दूषित मल, भूख नहीं लगना।'},
+  {sr:'080',n:'Panchskar Churna',hi:'पंचस्कर चूर्ण',cat:'Churna',ind:'Digestive',rog:'Strengthens body, stimulates digestion, relieves constipation.',rog_hi:'दस्तावर और अग्नि को प्रदीप्त करने वाला तथा पाचन शक्ति को बढ़ाने वाला।'},
+  {sr:'081',n:'Pushyanug Churna',hi:'पुष्यानुग चूर्ण',cat:'Churna',ind:"Women's Health",rog:'Vaginal diseases, all types of vaginal discharge, blood in stool, intestinal worms.',rog_hi:'योनि-रोग, योनिदाह, सभी प्रकार के प्रदर, दस्त में खून आना, कृमि।'},
+  {sr:'082',n:'Bilb Churna',hi:'बिल्ब चूर्ण',cat:'Churna',ind:'Digestive',rog:'Dysentery with mucus and blood.',rog_hi:'पेचिश- मरोड़ के साथ आंव और रक्तमिश्रित दस्त आना।'},
+  {sr:'083',n:'Ajmodadi Churna',hi:'अजमोदादि चूर्ण',cat:'Churna',ind:'Joint & Vata',rog:'Joint pain, rheumatism, arthritis, sciatica, back pain, colic, inflammation.',rog_hi:'शरीर के जोड़ों में दर्द, तथा आमवात, ग्रंथि, पीठ, कमर, एवं पेट में शूल।'},
+  {sr:'084',n:'Lavangadi Churna',hi:'लवंगदी चूर्ण',cat:'Churna',ind:'Respiratory',rog:'Digestive stimulant, cough, hiccups, tuberculosis, rhinitis, diarrhea.',rog_hi:'अग्निप्रदीपक, बलकारक तथा छाती की धड़कन, खांसी, हिचकी, यक्ष्मा।'},
+  {sr:'085',n:'Lavan Bhaskar Churna',hi:'लवण भास्कर चूर्ण',cat:'Churna',ind:'Digestive',rog:'Indigestion, flatulence, abdominal diseases, tuberculosis, hemorrhoids, colic.',rog_hi:'मंदाग्नि, अजीर्ण, वातकफज गुल्म, उदार रोग, क्षय, अर्श, कुष्ट शूल।'},
+  {sr:'086',n:'Yamani Khandav Churna',hi:'यवनी खांडव चूर्ण',cat:'Churna',ind:'Digestive',rog:'Anorexia, cleanses tongue and throat, appetizer, bloating, flatulence, indigestion.',rog_hi:'अरुचि रोग, अतिरिक्त जिह्वा और कंठ शुद्ध करता है तथा दीपक और पाचक है।'},
+  {sr:'087',n:'Sarpagandha Churna',hi:'सर्पगंधा चूर्ण',cat:'Churna',ind:'Heart & Nerve',rog:'Insomnia, hysteria, mania, new epilepsy.',rog_hi:'अनिद्रा, अपतंत्रक (हिस्ट्रिलिया), उन्माद और नये अपस्मार।'},
+  {sr:'088',n:'Sarswatadi Churna',hi:'सरस्वती चूर्ण',cat:'Churna',ind:'Heart & Nerve',rog:'Hysteria, epilepsy, brain weakness, memory impairment.',rog_hi:'उन्माद, अपस्मार, मस्तिष्क की कमजोरी, स्मरण शक्ति की हीनता।'},
+  {sr:'089',n:'Sitopaladi Churna',hi:'सितोपलादि चूर्ण',cat:'Churna',ind:'Respiratory',rog:'Cough, tuberculosis, burning in hands and feet, rib pain, loss of appetite, fever.',rog_hi:'स्वाश, खांसी, क्षय, हाथ और पैरों की जलन, जिह्वा की शून्यता, पसली का दर्द।'},
+  {sr:'090',n:'Sudarshan Churna',hi:'सुदर्शन चूर्ण',cat:'Churna',ind:'Fever & Immunity',rog:'Reduces fever in common fevers — excellent remedy.',rog_hi:'सामान्य ज्वारों में ज्वर का वेग कम करने के लिए उत्तम योग है।'},
+  {sr:'091',n:'Hingvastak Churna',hi:'हिंग्वाष्टक चूर्ण',cat:'Churna',ind:'Digestive',rog:'Gas accumulation, sour burps, loss of appetite, indigestion.',rog_hi:'पेट में वायु जमा होना, खट्टी डकारें ज्यादा आना, भूख न लगना, अजीर्ण।'},
+  {sr:'092',n:'Shringyadi Churna',hi:'श्रृंग्यादि चूर्ण',cat:'Churna',ind:'Respiratory',rog:'Terrible breath associated with strong doshas.',rog_hi:'प्रबल दोष से युक्त भयंकर स्वस्न नष्ट हो जाता है।'},
+  {sr:'093',n:'Triphala Churna',hi:'त्रिफला चूर्ण',cat:'Churna',ind:'Kidney & Urinary',rog:'Excessive urination, cloudy urine, oedema, anaemia, kapha-pitta imbalance, leprosy, eye.',rog_hi:'ज्यादा पेशाब आना, पेशाब का धुंधला होना, सूजन, एनीमिया।'},
+  {sr:'094',n:'Chaturbhuja Churna',hi:'चतुर्भुज चूर्ण',cat:'Churna',ind:'Joint & Vata',rog:'Vata-Kapha diseases.',rog_hi:'यह वात-कफ नाशक रोगों को नष्ट करती है।'},
+  {sr:'095',n:'Dasan Sanskar Churna',hi:'दसन संस्कार चूर्ण',cat:'Churna',ind:'Heart & Nerve',rog:'All dental problems, keeps teeth clean and strong.',rog_hi:'दांतों के समस्त विकार नष्ट हो जाने तथा दांत साफ और मजबूत बने रहते हैं।'},
+  {sr:'096',n:'Pipalyadi Churna',hi:'पिपल्यादि चूर्ण',cat:'Churna',ind:'Liver & Spleen',rog:'Dyspnea, cough, liver enlargement, kamala, hemorrhoids, dysentery, fever, spleen.',rog_hi:'स्वास, कास, यकृतवृद्धि, हिक्का, कमला और प्रकार के अर्श, संग्रहनी, ज्वर।'},
+  {sr:'097',n:'Agnimukh Churna',hi:'अग्निमुख चूर्ण',cat:'Churna',ind:'Digestive',rog:'Sour belching, nausea, salivation, loss of appetite, colic, dyspepsia.',rog_hi:'खट्टी डकार आना, जी मचलना, मुंह में पानी आना, भूख ना लगना, अरुचि।'},
+  {sr:'098',n:'Eladi Churna',hi:'एलादि चूर्ण',cat:'Churna',ind:'Joint & Vata',rog:'Vata and Kapha dosha, vomiting, pitta disorders, excessive thirst, dry throat.',rog_hi:'वातज, कफज, छर्दि, पित्तजन्य विकार, प्यास ज्यादा लगना, कंठ सूखना।'},
+  {sr:'099',n:'Chitrakadi Churna',hi:'चित्रकादि चूर्ण',cat:'Churna',ind:'Digestive',rog:'Body pain, abdominal pain, white dysentery, loss of appetite, flatulence, gulma, spleen.',rog_hi:'सर्वांगसूल, उदरशूल, सफेद आमांश, अरुचि, मंदग्नि, पेट में वायु।'},
+  {sr:'100',n:'Dadimashtak Churna',hi:'दाड़ीमाष्टक चूर्ण',cat:'Churna',ind:'Digestive',rog:'Amoebic dysentery, indigestion, loss of appetite, cough, heart pain, duodenal disorders.',rog_hi:'आमातिसार, अग्निमांद्य, अरुचि, खांसी, हृदय की पीड़ा, पसली का दर्द।'},
+  {sr:'101',n:'Amalkyadi Churna',hi:'आमलक्यादि चूर्ण',cat:'Churna',ind:'Respiratory',rog:'Expectorant, digestive, carminative.',rog_hi:'कफ नाशक, दीपन, पाचन।'},
+  {sr:'102',n:'Dhatu Postic Churna',hi:'धातुपोस्टिक चूर्ण',cat:'Churna',ind:'Heart & Nerve',rog:'Nutritious, body strengthener, thickens semen, cures nocturnal emissions.',rog_hi:'यह चूर्ण पौष्टिक, धातुवर्धक और वीर्य को गाढ़ा करने वाला है।'},
+  {sr:'103',n:'Shatavaryadi Churna',hi:'शतावर्यादि चूर्ण',cat:'Churna',ind:'Heart & Nerve',rog:'All semen-related disorders, thin semen, premature ejaculation, nerve weakness.',rog_hi:'समस्त प्रकार के वीर्य सम्बन्धी विकार जैसे वीर्य का पतलापन, शीघ्रपतन।'},
+  {sr:'104',n:'Nimbadhi Churna',hi:'निम्बादि चूर्ण',cat:'Churna',ind:'Skin & Blood',rog:'Severe gout, vitiligo, leprosy, itching, ringworm, skin diseases, rheumatic swelling.',rog_hi:'भयंकर वातरक्त, सफेद कोढ़, कुष्ट, खुजली, दाद, चर्मरोग, आमवात-जन्य शोथ।'},
+  {sr:'105',n:'Shivakshar Pachan Churna',hi:'शिवाक्षार पाचन चूर्ण',cat:'Churna',ind:'Digestive',rog:'Flatulence, constipation, bloating, hiccups, vomiting, colic, intestinal worms.',rog_hi:'उदर वायु, कब्ज, अफरा, हिचकी, वमन, अरुचि, शूल, कृमि।'},
+  {sr:'107',n:'Dashmool Kadha',hi:'दशमूल काढ़ा',cat:'Kadha',ind:'Joint & Vata',rog:'Dry mouth, cold hands and feet, rib pain, insomnia, puerperal fever, oedema, typhoid.',rog_hi:'मुंह सुखना, हाथ पांव ठंडे होना, पसली का दर्द, नींद न आना, सूतिका ज्वर।'},
+  {sr:'108',n:'Punarnavadi Kadha',hi:'पुनर्नवादि काढ़ा',cat:'Kadha',ind:'Liver & Spleen',rog:'Liver and spleen enlargement, inflammation, abdominal disorders, oedema, joint pain.',rog_hi:'यकृत और प्लीहा की वृद्धि, शोथ, उदर रोग, सर्वांग शोथ, जोड़ों के दर्द।'},
+  {sr:'109',n:'Majisthadi Kadha',hi:'मजीष्ठादि काढ़ा',cat:'Kadha',ind:'Skin & Blood',rog:'Scabies, leprosy, gout, burning sensation, ulcers, paralysis, oedema, eye diseases.',rog_hi:'क्षुद्र, कुष्ट, वातरक्त, डाह, वात, व्रण, पक्षाघात, आद्रित, नेत्ररोग।'},
+  {sr:'110',n:'Rasnadi Kadha',hi:'रास्नादि काढ़ा',cat:'Kadha',ind:'Joint & Vata',rog:'Rheumatism, cough, chest stiffness, Vata diseases.',rog_hi:'आमवात, कफ, ऊरस्तम्भ और वात रोगों को नष्ट करता है।'},
+  {sr:'111',n:'Akik Pishti',hi:'अकीक पिष्टी',cat:'Pishti-Parpati',ind:'Heart & Nerve',rog:'Heart weakness, blood loss, brain development.',rog_hi:'हृदय दुर्बलता, रक्त प्रदर, मस्तिष्क विकास।'},
+  {sr:'112',n:'Praval Pishti',hi:'प्रवाल पिष्ट',cat:'Pishti-Parpati',ind:'Respiratory',rog:'Anti-cough, anti-tuberculosis, removes heart weakness.',rog_hi:'कफनाशक, क्षय नाशक, हृदय की कमजोरी मिटाता है।'},
+  {sr:'113',n:'Jaharmohra Pishti',hi:'जहरमोहरा पिष्टी',cat:'Pishti-Parpati',ind:'Heart & Nerve',rog:'Heart weakness, emesis, burning sensation, gastro-enteritis.',rog_hi:'हदयादौर्बल्य (हृदय की कमजोरी), चारदी (वमन), दाहा (जलन)।'},
+  {sr:'114',n:'Panchamirt Parpati',hi:'पंचामृत पर्पटी',cat:'Pishti-Parpati',ind:'Digestive',rog:'Diarrhoea, anaemia, loss of appetite, acidity.',rog_hi:'अतिसार, पांडु, अरुचि, अम्लपित्त में उपयोग करते हैं।'},
+  {sr:'115',n:'Shwet Parpati',hi:'श्वेत पर्पती',cat:'Pishti-Parpati',ind:'Kidney & Urinary',rog:'Acidity, dysuria, reduced urine, abdominal pain, bloating, kidney stones.',rog_hi:'अम्लपित्त, मूत्रकृच्छु, मूत्र की उत्पत्ति कम होना, पेट का दर्द, अफरा और अश्मरी।'},
+  {sr:'116',n:'Kaherwa Pishti',hi:'कहेरवा पिष्टी',cat:'Pishti-Parpati',ind:'Heart & Nerve',rog:'Stops blood clotting, strengthens the heart.',rog_hi:'रक्त श्रावक को रोकता है, हृदय को शक्ति प्रदान करता है।'},
+  {sr:'117',n:'Moti Pishti',hi:'मोती पिष्टी',cat:'Pishti-Parpati',ind:'Respiratory',rog:'Sexual power, cough, asthma, phlegm, tuberculosis.',rog_hi:'काम शक्ति वर्धक, खासी, स्वास, कफ तथा, क्षय में उपयोगी है।'},
+  {sr:'118',n:'Bol Parapati',hi:'बोल परापति',cat:'Pishti-Parpati',ind:'Skin & Blood',rog:'Bleeding through nose or anus, vaginal bleeding, bloody hemorrhoids.',rog_hi:'नाक या गुढ़ा मार्ग से रक्तस्त्राव, होने तथा योनि द्वार रक्तस्त्राव।'},
+  {sr:'119',n:'Sangyashwa Pishti',hi:'संज्ञाश्व पिष्टी',cat:'Pishti-Parpati',ind:'Heart & Nerve',rog:'Brain weakness, increases intelligence, strengthens heart.',rog_hi:'मस्तिष्क की दुर्बलता नाशक, एवं बुद्धिवक्तक, हृदय को ताकत देता है।'},
+  {sr:'120',n:'Manik Pishti',hi:'माणिक पिष्टी',cat:'Pishti-Parpati',ind:'Heart & Nerve',rog:'Heart disease, strength and wisdom enhancer.',rog_hi:'हृदय रोग, बल-वीर बुद्धिवर्धक है।'},
+  {sr:'121',n:'Panna Pishti',hi:'पन्ना पिष्टी',cat:'Pishti-Parpati',ind:'Fever & Immunity',rog:'Delirium, fever, piles, swelling, poisoning, vomiting, thirst, heart palpitations.',rog_hi:'सन्निपात, ज्वर, अर्श और शोथ, विष विकार, वामन, प्यास, हृदय की गति।'},
+  {sr:'122',n:'Agnikumar Ras',hi:'अग्निकुमार रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Indigestion, poor digestion, IBS, constipation, stomach pain.',rog_hi:'अजीर्ण, मंदाग्नि, संग्रहणी, कब्ज, पेट में दर्द, आंतों में माल इकट्ठा होना।'},
+  {sr:'123',n:'Ajirn Kantak Ras',hi:'अजीर्ण कंटक रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Overeating, indigestion, poor appetite, constipation.',rog_hi:'अधिक भोजन या गरिष्ट, अजीर्ण, मंदाग्नि, कब्जियत।'},
+  {sr:'124',n:'Anand Bhairav Ras',hi:'आनंद भैरव रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Cough, asthma, diarrhea, dysentery, fever, epilepsy, rheumatism, diabetes.',rog_hi:'खांसी, स्वाश, अतिसार, ग्रहणी, सन्निपात, अपस्मार, वातरोग, प्रमेह।'},
+  {sr:'125',n:'Ichha Bhedi Ras',hi:'इच्छा भेदी रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Kapha and Vata, removes intestinal toxins, colic.',rog_hi:'कफ और वात को दूर करता है तथा आंतों में संचित विकार (मल) को निकालता है।'},
+  {sr:'126',n:'Karpoor Ras',hi:'कर्पूर रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Indigestion, acidity, heartburn, burning in mouth and throat, weakness, stomach pain.',rog_hi:'अपचन और खट्टी डकार आना, मुंह और कंठ में जलन, कमजोरी, पेट में दर्द।'},
+  {sr:'127',n:'Kalptaru Ras',hi:'कल्पतरु रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Vata-Kapha fever, cough, common cold, limb stiffness, loss of appetite.',rog_hi:'वाट-कफ-ज्वर, दूषित वायु, बुखार, खांसी, प्रतिश्याय, अंगों का जकड़ना।'},
+  {sr:'128',n:'Gulm Kalanal Ras',hi:'गुल्म कलानल रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Abdominal tumors, constipation, dry throat, fever, heart and rib diseases.',rog_hi:'गुल्म कभी बड़ा, कभी छोटा मालूम होना, मलावरोध, गला व मुख का सूखना।'},
+  {sr:'129',n:'Grehni Kapat Ras',hi:'गृहिणी कपाट रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Severe diarrhea, dysentery, digestive disorders, stomach pain, burning with stools.',rog_hi:'भयंकर अतिसार, संग्रहणी तथा आमविकार नष्ट हो जाते हैं।'},
+  {sr:'130',n:'Chandamrit Ras',hi:'चंदामृत रस',cat:'Ras-Rasayan',ind:'Respiratory',rog:'All five types of cough, coughing blood, excessive thirst, fainting, indigestion.',rog_hi:'पांचों प्रकार की खांसी, खांसी में खून आना, प्यास और मूर्छा आना, मंदाग्नि।'},
+  {sr:'131',n:'Jwarankush Ras',hi:'ज्वरांकुश रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Vata-dominant fever, Kapha-dominant fever, Kapha-Vata fever.',rog_hi:'वात प्रधान ज्वर में, कफ प्रधान ज्वर में, कफ वात ज्वर में बहुत लाभदायक।'},
+  {sr:'134',n:'Swas Kuthar Ras',hi:'स्वास कुठार रस',cat:'Ras-Rasayan',ind:'Respiratory',rog:'All types of cough and respiratory problems except unconsciousness and pitta-caused.',rog_hi:'बेहोशी, मृगी, हिस्टेरिया, सन्निपात तथा पित्तज कास-स्वास को छोड़कर सभी।'},
+  {sr:'135',n:'Shut Sekhar Ras',hi:'शत शेखर रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Sleeplessness, dry throat, burning sensation, eye discharge, stomach burning.',rog_hi:'प्रित-प्रकोप के कारण नींद न आना, गला सुखना, जलन होना।'},
+  {sr:'136',n:'Shir Shuladi Vajra Ras',hi:'शिर शुलादि वज्र रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Head diseases, siroroga.',rog_hi:'सिरोरोगा।'},
+  {sr:'140',n:'Arsh Kuthar Ras',hi:'अर्श कुठार रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Hemorrhoids, piles, constipation, helps achieve clear bowel movements.',rog_hi:'बवासीर, कब्ज की शिकायत रहने से साफ दस्त होने में।'},
+  {sr:'141',n:'Nityanand Ras',hi:'नित्यानंद रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Indigestion, goiter, severe gout, hernia, elephantiasis.',rog_hi:'अपची, गंडमाला, भयंकर वात-रक्त, आंत उतरना, पीलपांव।'},
+  {sr:'142',n:'Pradrantak Ras',hi:'प्रद्रान्तक रस',cat:'Ras-Rasayan',ind:"Women's Health",rog:'All types of vaginal discharge in women, back pain, pelvic pain, loss of appetite.',rog_hi:'महिलाओं के नए, पुराने, सफेद या लाल किसी भी प्रकार के प्रदर नष्ट हो जाते हैं।'},
+  {sr:'143',n:'Pratap Lakeshwar Ras',hi:'प्रताप लकेश्वर रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Puerperal fever, cough, tetanus, mental illness, severe delirium, diarrhea.',rog_hi:'प्रसूत रोग, प्रसूत ज्वर, खांसी, धनुर्वात, दांत लगना, उन्माद रोग।'},
+  {sr:'144',n:'Piyushballi Ras',hi:'पीयूषबल्ली रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Difficult dysentery, severe diarrhea, hemorrhoids, abdominal pain, gulma, anaemia, jaundice.',rog_hi:'कठिन से कठिन संग्रहणी, प्रबल अतिसार, बवासीर, आमसूल, गुल्म, पांडुरोग।'},
+  {sr:'145',n:'Vridhi Vatika Ras',hi:'वृद्धि वाटिका रास',cat:'Ras-Rasayan',ind:'Digestive',rog:'Bowel prolapse, hernia.',rog_hi:'आंत फैलाव (हर्निया)।'},
+  {sr:'146',n:'Mahajwarankush Ras',hi:'महाज्वरांकुश रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Analgesic, antipyretic, digestive, cures all types of fevers.',rog_hi:'वेदना शामक, ज्वरघ्न और पाचक है तथा यह सभी प्रकार ज्वारों को नष्ट करता है।'},
+  {sr:'147',n:'Shringrabh Ras',hi:'श्रृंगभर रस',cat:'Ras-Rasayan',ind:'Respiratory',rog:'Asthma, cough, chest or rib pain, inflammation.',rog_hi:'इसके सेवन से अस्थमा, खांसी, सीने या पसली में दर्द और सूजन ठीक हो जाती हैं।'},
+  {sr:'148',n:'Mrityunjay Ras',hi:'मृत्युंजय रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Vata-Pitta fever, pneumonia, infectious gonorrhea.',rog_hi:'वात-पित्त ज्वर में, न्यूमोनिया में, औपसर्गिक मेह में।'},
+  {sr:'149',n:'Ramban Ras',hi:'रामबन रास',cat:'Ras-Rasayan',ind:'Digestive',rog:'Digestive stimulant, rheumatism, diarrhea, dysentery, cough, asthma, fever.',rog_hi:'यह पाचक, अग्निदीपक और ग्राही है। आमवात, अतिसार, संग्रहणी, कास-स्वास।'},
+  {sr:'150',n:'Lakshmi Vilas Ras',hi:'लक्ष्मी विलास रस',cat:'Ras-Rasayan',ind:'Skin & Blood',rog:'18 types of leprosy, malignant ulcers, anal diseases, fistula, rheumatic diseases.',rog_hi:'18 प्रकार के कुष्ट, दुष्ट व्रण, गुदा रोग, भगंदर, आम-वात रोग, उदार रोग।'},
+  {sr:'151',n:'Loknath Ras',hi:'लोकनाथ रस',cat:'Ras-Rasayan',ind:'Liver & Spleen',rog:'IBS, loss of appetite, indigestion, gulma, liver and spleen disorders, cough and breathing.',rog_hi:'संग्रहनी, अरुचि, मन्दाग्नि, गुल्म, यकृत, प्लिहा-विकार एवं कस-स्वस में।'},
+  {sr:'152',n:'Nripti Ballabh Ras',hi:'नृपति वल्लभ रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'All types of diarrhea, fever, dysentery, heart pain, piles.',rog_hi:'सभी प्रकार के अतिसार रोग, ज्वर, आंव के दस्त, हृदय का दर्द, बवासीर।'},
+  {sr:'153',n:'Tribhuvan Kirti Ras',hi:'त्रिभुवन कीर्ति रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Reduces heart and pulse rate, Vata and Kapha fevers, all types of Vata disorders.',rog_hi:'हृदय और नाड़ी की तेजी को काम करता है वाट तथा कफ ज्वारों के लिए।'},
+  {sr:'154',n:'Nagarjunabh Ras',hi:'नागार्जुनभ रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Heart diseases, all types of pain, hemorrhoids, nausea, vomiting, diarrhea.',rog_hi:'हृदय रोग, सभी प्रकार के शूल, अर्श, हुल्लास, छर्दि, अरुचि, अतिसार।'},
+  {sr:'155',n:'Mal Sindur Ras',hi:'मल सिन्दूर रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Malaria, cholera, dysentery, shingles, paralysis.',rog_hi:'मरेलिया, हैजा, शिशें, शुजाक, पक्षघाट, आदि रोगों में लाभ करता है।'},
+  {sr:'156',n:'Krami Kuthar Ras',hi:'क्रमी कुथार रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'All types of worms, nausea, dizziness, excessive salivation, insomnia, anaemia.',rog_hi:'सभी प्रकार के कीड़ों को नष्ट करता है इनके कारण ग्लानि, भ्रम, मुख से लार।'},
+  {sr:'157',n:'Ras Manikya',hi:'रास माणिक्य',cat:'Ras-Rasayan',ind:'Skin & Blood',rog:'Leprosy, gout, erysipelas, skin disease, heart attack, typhus, cough, white leprosy.',rog_hi:'कुष्ट रोग, वातरक्त, विसर्प, विपादिका, त्वचा रोग, हृदयवरोध, सन्निपात ज्वर।'},
+  {sr:'158',n:'Ras Sindoor',hi:'रस सिन्दूर',cat:'Ras-Rasayan',ind:'Diabetes',rog:'Diabetes, diarrhoea, hemorrhoids, epilepsy, jaundice, asthma.',rog_hi:'प्रमेह, प्रद्र, अर्श, अपस्मार, उमारोग, स्वस रोग, तथा कामला में लाभकारी।'},
+  {sr:'159',n:'Swarn Bang Ras',hi:'स्वर्णबंग रास',cat:'Ras-Rasayan',ind:"Women's Health",rog:'Leucorrhoea, spermatorrhoea, gonorrhoea, nocturnal emission, virility.',rog_hi:'श्वेत प्रदार, शुक्रमेह, शुजाक, प्रमेह, स्वपन दोष तथा वीरवर्तक में।'},
+  {sr:'160',n:'Makradhwaj',hi:'मकरध्वज',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'All types of diseases related to Venus, nerve, debility, sexual health.',rog_hi:'शुक्र-संबंधी सभी प्रकार के रोगों में करने से विशेष लाभ होता है।'},
+  {sr:'161',n:'Chausath Prahari Pipal',hi:'चौसठ प्रहरी पीपल',cat:'Ras-Rasayan',ind:'Respiratory',rog:'Vata-Kapha disorders, cough, asthma, acidity, hiccups, pandu, piles, colic.',rog_hi:'वात तथा कफजनित विकार, कास, स्वास, अग्निमाघ, अरुचि, अमलपित्त, हिचकी।'},
+  {sr:'162',n:'Kamdudha Ras',hi:'कामदुधा रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Bile disorders, acidity, dizziness, headaches, mental weakness, urinary disorders.',rog_hi:'पित्त-विकार, अम्ल पित्त, चक्कर आना, मस्तक शूल, दिमाक की कमजोरी।'},
+  {sr:'163',n:'Kamdudha Ras (Moti)',hi:'कामदुधा रस (मोती)',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Acidity, dizziness, headache, brain weakness, urinary disorder, bleeding piles.',rog_hi:'अमल-पिट, चक्कर आना, मशतक शूल, दिमाग की कमजोरी, मुत्रविकार।'},
+  {sr:'164',n:'Bolbaddha Ras',hi:'बोलबद्ध रस',cat:'Ras-Rasayan',ind:'Skin & Blood',rog:'Acidity, bleeding, bloody piles, hematemesis, gout, fistula, bile related disorders.',rog_hi:'अम्लपित्त, रक्तप्रदर, खुनी बवासीर, रक्तप्रमेह, वातरक्त, भगंदर।'},
+  {sr:'165',n:'Vat Gajankush Ras',hi:'वट गजंकुश रस',cat:'Ras-Rasayan',ind:'Joint & Vata',rog:'Rheumatic diseases, obesity, frozen shoulder, torticollis, thigh stiffness, paralysis.',rog_hi:'वातरोगों, मेदस्वी तथा मेदोरोगों को भी नष्ट करता है।'},
+  {sr:'166',n:'Mahavat Vidhwansan Ras',hi:'महावात विध्वंसन रस',cat:'Ras-Rasayan',ind:'Joint & Vata',rog:'Phlegm attack, duodenum, typhoid, epilepsy, puerperal diseases.',rog_hi:'कफ प्रकोप जनित रोग, ग्रहणी, सन्निपात, अपस्मार, शरीर का स्पर्शशीतल होना।'},
+  {sr:'167',n:'Ekangvir Ras',hi:'एकंगवीर रस',cat:'Ras-Rasayan',ind:'Joint & Vata',rog:'Paralysis, rheumatism, sciatica, monoplegia, hemiplegia, Vata disorders, antitoxic.',rog_hi:'पक्षाघात, आद्रित, गृध्रसी, एकांगवात, अधांगवात आदि वात विकारों को नष्ट करता है।'},
+  {sr:'168',n:'Kuf Kuthar Ras',hi:'कुफ कुथार रस',cat:'Ras-Rasayan',ind:'Respiratory',rog:'Cough disorders, Kapha disorders and cough fever — extremely potent.',rog_hi:'कफ विकार तथा कफ ज्वर को नष्ट करता है और यह रास अत्यंत तीक्ष्ण है।'},
+  {sr:'169',n:'Chandra Kala Ras',hi:'चन्द्र कला रस',cat:'Ras-Rasayan',ind:"Women's Health",rog:'Bile and Vata-Pitta diseases, fever, burning, high BP, dizziness, fainting, leucorrhea.',rog_hi:'समस्त पित्त और वात पित्तज रोगों का नाशक, रास ज्वर, जलन, घोर संताप।'},
+  {sr:'170',n:'Nashtapushpantak Ras',hi:'नष्टपुष्पंतक रस',cat:'Ras-Rasayan',ind:"Women's Health",rog:'Vata and Pitta disorders, burning, insomnia, headache, cracking of hands, hysteria.',rog_hi:'वात एवं पित्त के विकार, जलन, अनिद्रा, सिर दर्द, हाथ-पैरों में फूटन।'},
+  {sr:'171',n:'Krasyad Ras',hi:'क्रास्याद रस',cat:'Ras-Rasayan',ind:'Digestive',rog:'Abdominal enlargement, dysentery, hemorrhoids, colic, gulma, spleen, bleeding, obesity.',rog_hi:'उदार की वृद्धि, आंव आना, अर्श, शूल, गुल्मरोग, प्लीहा, ग्रहणी, रक्तश्राव।'},
+  {sr:'173',n:'Smrith Sagar Ras',hi:'स्मृति सागर रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Enhances memory, brain weakness, fainting, delirium, epilepsy, hysteria.',rog_hi:'स्मरण शक्ति को बढ़ाने के लिए, मस्तिष्क की कमजोरी से पैदा होने वाले रोग।'},
+  {sr:'174',n:'Manmath Ras',hi:'मन्मथ रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Impotence, premature ejaculation eliminated, sexual power increases.',rog_hi:'नपुंसकता, नामर्दी, शीघ्रपतन आदि नष्ट होकर काम शक्ति की वृद्धि होती है।'},
+  {sr:'175',n:'Shut Sekhar Ras (Laghu)',hi:'सुतशेखर रस (लघु)',cat:'Ras-Rasayan',ind:'Digestive',rog:'Acidity, dizziness, sunstroke, bleeding disorders, mouth ulcers, pitta diseases.',rog_hi:'अम्लपित्त, भ्रमरोग, सूर्यवर्तरोग, रक्तपित्त, मुंह के छाल आदि पित्त जनित रोग।'},
+  {sr:'176',n:'Vasant Kusumakar Ras',hi:'वसंत कुसुमाकर रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Heart weakness, brain weakness, dizziness, memory loss, insomnia, chronic bleeding.',rog_hi:'हृदय की कमजोरी, शूल तथा मस्तिष्क की निर्बलता, भ्रम, यादाश्त की कमी।'},
+  {sr:'179',n:'Praval Panchamrit Ras',hi:'प्रवाल पंचामृत रस',cat:'Ras-Rasayan',ind:'Liver & Spleen',rog:'Gallbladder, pancreas, liver, spleen, Kapha, gulma, cough, diarrhea, diabetes.',rog_hi:'पित्तशय, क्लोम, यकृत, प्लीहा, कफ और पित्तजन्य, गुल्म, उदार रोग।'},
+  {sr:'180',n:'Br. Vaat Chintamani Ras',hi:'ब्र. वात चिंतामणि रस',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Delirium, trembling of hands and feet, excessive sweating, body becoming cold.',rog_hi:'प्रलाप, मोह, नदी की क्षिति, हाथ-पाव कपना, पसीना अधिक होकर शरीर ठंडा।'},
+  {sr:'181',n:'Yogendra Ras',hi:'योगेन्द्र रास',cat:'Ras-Rasayan',ind:'Heart & Nerve',rog:'Mania, fainting, hysteria, paralysis, tremors, stiff neck, heart disease, diabetes.',rog_hi:'यह उन्माद, मूर्च्छा, हिस्टेरिया, वातज-पित्तज रोग, पक्षाघात, आद्रित।'},
+  {sr:'182',n:'Shwas Chintamani Ras',hi:'श्वास चिंतामणि रस',cat:'Ras-Rasayan',ind:'Respiratory',rog:'Chronic and acute respiratory diseases, cough, weak lungs.',rog_hi:'नये पुराने स्वाश रोग और खांसी को नष्ट करना फेफड़ों की दुर्बलता को नष्ट करना।'},
+  {sr:'183',n:'Vat Kulantak Ras',hi:'वट कुलान्तक रस',cat:'Ras-Rasayan',ind:'Joint & Vata',rog:'Epilepsy, fainting, hysteria, convulsions, tetanus, paralysis, puerperal vata disorders.',rog_hi:'अपस्मार, मूर्च्छा, हिस्टेरिया, आपेक्षक, अपतानक, धनुर्वात, पक्षाघात।'},
+  {sr:'184',n:'Sameer Pannag Ras',hi:'समीर पन्नाग रास',cat:'Ras-Rasayan',ind:'Respiratory',rog:'Respiratory diseases, muscular weakness, paralysis, pneumonia.',rog_hi:'स्वास रोग, इस्नायुदरबारलता, पक्ष्याघाट, निमोनिया, तथा सानिपथ ज्वार में।'},
+  {sr:'185',n:'Jaimangal Ras',hi:'जयमंगल रस',cat:'Ras-Rasayan',ind:'Fever & Immunity',rog:'Heart, brain, lungs, kidneys, all chronic fevers, brain inflammation.',rog_hi:'हृदय, मस्तिष्क, फुफ्फुस, मूत्रपिण्ड तथा सभी रकपर के पुराने बुखार।'},
+  {sr:'186',n:'Vasant Malti Ras',hi:'वसंत मालती रस',cat:'Ras-Rasayan',ind:'Diabetes',rog:'Diabetes, anaemia, rheumatism, body itching.',rog_hi:'प्रमेहरोग, पांडुरोग, आमवात, देह की कुजली आदि रोगों को दूर करता है।'},
+  {sr:'187',n:'Abhrak Bhasma',hi:'अभ्रक भस्म',cat:'Bhasma',ind:'Diabetes',rog:'20 types of diabetes, leucorrhea, asthma, cough, gulma, dysentery, epilepsy, kidney stones.',rog_hi:'बीसों प्रकार के प्रमेह, सोम रोग, शरीर का दुबलापन, दमा, कफ, सूखी खांसी।'},
+  {sr:'188',n:'Kaudi Bhasma',hi:'कौड़ी भस्म',cat:'Bhasma',ind:'Digestive',rog:'Colic, dysentery, congestion, acidity, caries, indigestion, thirst, bloating.',rog_hi:'यह भस्म परिणामशूल, अन्नद्रवशूल, संग्रहणी, अम्लपित्त, क्षय, अफरा, प्यास।'},
+  {sr:'189',n:'Godanti Bhasma',hi:'गोदंती भस्म',cat:'Bhasma',ind:'Fever & Immunity',rog:'Fever, burning sensation, thirst, vomiting, headache, intermittent fever.',rog_hi:'ज्वर की गर्मी, दाह, प्यास, वमन, शिरोवेदना, तथा विषम ज्वर में।'},
+  {sr:'190',n:'Yashad Bhasma',hi:'यशद भस्म',cat:'Bhasma',ind:'Digestive',rog:'Cooling, reduces bile, beneficial for eyes, jaundice, diabetes, asthma.',rog_hi:'कड़वी, शीतल, पित्त-नाशक, नेत्रों के लिए लाभदायक और पांडु, प्रमेह तथा स्वाश।'},
+  {sr:'191',n:'Tankan Bhasma',hi:'टंकण भस्म',cat:'Bhasma',ind:'Digestive',rog:'Stimulates bile functions, strengthens digestive organs.',rog_hi:'यह शरीर में पित्त की क्रियाओं को उत्तेजित करता है, शरीर में पाचक अंगों को पुष्टि।'},
+  {sr:'192',n:'Tamra Bhasma',hi:'ताम्र भस्म',cat:'Bhasma',ind:'Digestive',rog:'Abdominal disorders, gonorrhea, indigestion, intermittent fever, ascites, cholera.',rog_hi:'उदार रोग, प्रमेह, अजीर्ण, सन्निपात, विषमज्वर, कफोदर, कृमि रोग, हैजा।'},
+  {sr:'193',n:'Nag Bhasma',hi:'नाग भस्म',cat:'Bhasma',ind:'Diabetes',rog:'Gonorrhea, diabetes, eye disease, gulma, leucorrhoea, spleen enlargement, diarrhoea.',rog_hi:'प्रमेह, मधुमेह, नेत्ररोग, गुल्म, प्रदर, प्लीहा-वृद्धि, आतसार।'},
+  {sr:'194',n:'Praval Bhasma',hi:'प्रवाल भस्म',cat:'Bhasma',ind:'Respiratory',rog:'Expectorant, pacifies Pitta, virility, tuberculosis, cough, asthma, bleeding disorders.',rog_hi:'प्रवाल, मधुर, अम्ल, कफनाशक, पित्त को शमन करने वाला, वीर्यवर्धक।'},
+  {sr:'195',n:'Bang Bhasma',hi:'बंग भस्म',cat:'Bhasma',ind:'Respiratory',rog:'Expectorant, pacifies Pitta, virility, tuberculosis, cough, asthma, mild fever.',rog_hi:'प्रवाल, मधुर, अम्ल, कफनाशक, पित्त को शमन करने वाला, वीर्यवर्धक।'},
+  {sr:'196',n:'Mandoor Bhasma',hi:'मण्डूर भस्म',cat:'Bhasma',ind:'Anaemia',rog:'Anaemia, jaundice, spleen disorders, oedema, abdominal diseases.',rog_hi:'रक्ताल्पता, पांडुरोग, कामला, प्लीहा विकार, शोथ, उदर आदि रोगों को नष्ट करता है।'},
+  {sr:'197',n:'Mukta Shukti Bhasma',hi:'मुक्ता शुक्ति भस्म',cat:'Bhasma',ind:'Liver & Spleen',rog:'Tuberculosis, asthma, cough, chronic fever, eye inflammation, heart disease, acidity.',rog_hi:'यह भस्म क्षय, स्वाश, खांसी, जीर्ण ज्वर, नेत्रदाह, हृदय रोग, पित्तज दाह।'},
+  {sr:'198',n:'Loh Bhasma',hi:'लौह भस्म',cat:'Bhasma',ind:'Diabetes',rog:'Extremely beneficial for diabetes, anaemia, and liver problems.',rog_hi:'मूत्रमेह, पांडु और यकृत रोगियों के लिए अत्यंत लाभदायकी होती है।'},
+  {sr:'199',n:'Shankh Bhasma',hi:'शंख भस्म',cat:'Bhasma',ind:'Digestive',rog:'Dysentery, eye inflammation, abdominal pain, liver and spleen disorders, indigestion.',rog_hi:'संग्रहणी, नेत्र का फुला, पेट का दर्द, यकृत, प्लीहा, गुल्म, अजीर्ण, मंदाग्नि।'},
+  {sr:'200',n:'Shukti Bhasma',hi:'शुक्ति भस्म',cat:'Bhasma',ind:'Digestive',rog:'Diarrhea, indigestion, loss of appetite, acid reflux, hepatomegaly, splenomegaly.',rog_hi:'दस्त, अपच, भूख न लगना, एसिड रिफ्लक्स, यकृत वृद्धि (हेपेटोमेगाली)।'},
+  {sr:'201',n:'Safatic Bhasma',hi:'सफटिक भस्म',cat:'Bhasma',ind:'Skin & Blood',rog:'Gonorrhea, menorrhagia, cough, pleurisy, tuberculosis, pneumonia, hematemesis.',rog_hi:'सूजाक, रक्तप्रदर, खांसी, पार्श्वशूल, राजयक्ष्मा, निमोनिया, रक्तवमन।'},
+  {sr:'202',n:'Moti Bhasma',hi:'मोती भस्म',cat:'Bhasma',ind:'Respiratory',rog:'Tuberculosis, eye diseases, seminal weakness, cough, asthma, phlegm, consumption.',rog_hi:'राजयक्ष्मा, नेत्ररोग, वीर्य की कमजोरी, खांसी, स्वाश, कफ, क्षय, मंदाग्नि।'},
+  {sr:'203',n:'Swarn Makshik Bhasma',hi:'स्वर्णमाक्षिक भस्म',cat:'Bhasma',ind:'Fever & Immunity',rog:'Extremely beneficial for weak, delicate, and frail men, women, and children.',rog_hi:'यह भस्म कमजोर, सुकुमार तथा नाजुक स्त्री-पुरुष तथा बालकों के लिए अत्यंत लाभदायक।'},
+  {sr:'204',n:'Trivang Bhasma',hi:'त्रिवंग भस्म',cat:'Bhasma',ind:'Joint & Vata',rog:'Joint pain, headache, stomach ache, indigestion, bloating, diabetes.',rog_hi:'यह भस्म जोड़ों में दर्द, शिर तथा पेट में दर्द, मंदाग्नि होकर पेट फूलना, मधुमेह।'},
+  {sr:'205',n:'Hazrul Yahud Bhasma',hi:'हज्रुल यहूद भस्म',cat:'Bhasma',ind:'Kidney & Urinary',rog:'Destroys kidney stones, urine disorders, urinary diseases.',rog_hi:'यह भस्म पथरी नाशक रोगों को नष्ट करने का काम करती है।'},
+  {sr:'207',n:'Kuktanthak Bhasma',hi:'कुकुटांटक भस्म',cat:'Bhasma',ind:'Heart & Nerve',rog:'Shukra dosha, body weakness, nocturnal emissions, thin semen.',rog_hi:'शुक्र दोष, शरीर की ताकत आना, स्वप्नदोष, धातु का पतलापन।'},
+  {sr:'208',n:'Raupay Bhasma',hi:'रौपय भस्म',cat:'Bhasma',ind:'Diabetes',rog:'Reduces flatulence and inflammation, eye diseases, Vata disorders, 20 types of diabetes.',rog_hi:'यह भस्म वातहर और प्रकोप नाशक है, नेत्र रोग, वैट रोग, पित्त-विकार।'},
+  {sr:'209',n:'Mayur Puchch Bhasma',hi:'मयूर पुच्छ भस्म',cat:'Bhasma',ind:'Respiratory',rog:'Hiccups, vomiting, respiratory problems, leprosy.',rog_hi:'यह भस्म हिचकी, वमन, स्वांश एवं कुष्ट जैसे रोगों को नष्ट करने का काम करता है।'},
+  {sr:'210',n:'Aml Pitantak Loha',hi:'अमल पिटंटक लोहा',cat:'Loha',ind:'Digestive',rog:'Hepatic colic, UTI, abdominal colic, loose motions, milk vomiting in children.',rog_hi:'यकृत शुल, मुत्रदाह, उदर शूल, पटले दस्त होना, बच्चों को दूध की उलटी होना।'},
+  {sr:'211',n:'Chatursarm Loha',hi:'चतुर्सम्र लोहा',cat:'Loha',ind:'Liver & Spleen',rog:'Heart colic, liver enlargement, spleen enlargement, rheumatism, tuberculosis, leprosy.',rog_hi:'हृदय के शूल, पार्श्वशूल, यकृत की वृद्धि, प्लिह की वृद्धि, आमवात, क्षय, कुष्ठ।'},
+  {sr:'212',n:'Dhatri Loha',hi:'धात्री लोहा',cat:'Loha',ind:'Anaemia',rog:'Sulargo, pandu, kamala, acidity, eye disease, visthambha, agnimandya, raktapitta.',rog_hi:'सुलगो, पांडु, कामला, अम्लपित्त, नेत्र रोग, पतिला, विस्तंभ, अनाह, मन्दाग्नि।'},
+  {sr:'213',n:'Navayas Loha',hi:'नवयास लोहा',cat:'Loha',ind:'Anaemia',rog:'Digestion, appetite, tonic, blood purifier, blood circulation, spleen disorders.',rog_hi:'पाचक, दीपक, रसायन और रक्तवर्धक, रक्त गति, प्लीहा के दोष तथा पेट की खराब।'},
+  {sr:'214',n:'Punarnava Mandoor',hi:'पुनर्नवा मण्डूर',cat:'Loha',ind:'Liver & Spleen',rog:'Blood increase, stomach disorders, spleen, worms, hemorrhoids, gout, cough, oedema.',rog_hi:'शरीर में खून की वृद्धि, पेट के रोग, प्लीहा, कृमि, बवासीर, वातरक्त, कफ खांसी।'},
+  {sr:'215',n:'Vidangadi Loha',hi:'विदंगडी लोहा',cat:'Loha',ind:'Digestive',rog:'Worms, dysentery, diarrhea, cholera, inflammation, colic, fever, cough, asthma.',rog_hi:'कृमि, अर्श, अरुचि, मंदाग्नि, हैजा, शोथ, शूल, ज्वर, हिक्का, खास और स्वाश।'},
+  {sr:'216',n:'Pradrantak Loha',hi:'प्रदान्तक लोहा',cat:'Loha',ind:'Anaemia',rog:'Pale body, no appetite, weakness, faint after exertion, anaemia, debility.',rog_hi:'देह पीली हो जाती है, भूख नहीं लगना, कमजोरी, थोड़े परिश्रम के आधे लगना।'},
+  {sr:'217',n:'Pradrari Loha',hi:'प्रदरारी लोहा',cat:'Loha',ind:"Women's Health",rog:'Pradara, colic, abdominal colic, waist pain, debility, agnimandya, women, leucorrhea.',rog_hi:'प्रदार, सुलारोग, कुक्सिसुला, कटिसुला, देहसुला, दौर्बल्य, अग्निमांद्य।'},
+  {sr:'218',n:'Visham Jwarantak Loha',hi:'विषम ज्वरान्तक लोहा',cat:'Loha',ind:'Liver & Spleen',rog:'Spleen enlargement, liver disorders, anaemia, jaundice, fever.',rog_hi:'प्लिहा वृद्धि, यकृत विकार, पांडुरोग, कमला, तथा ज्वर नाशक है।'},
+  {sr:'219',n:'Pradaraantak Loha',hi:'प्रदरान्तक लोहा',cat:'Loha',ind:'Anaemia',rog:'Rajyakshima, pandu, cough, tuberculosis, anaemia, decay.',rog_hi:'राज्यक्षिमा, पांडु, स्वर्णवंग, खासी तथा छत-क्षय को नष्ट करता है।'},
+  {sr:'220',n:'Shothari Loha',hi:'शोथरी लोहा',cat:'Loha',ind:'Anaemia',rog:'All types of inflammation, inflammation due to anaemia, anaemia.',rog_hi:'सभी प्रकार की सूजन, एनीमिया के कारण सूजन, एनीमिया।'},
+  {sr:'221',n:'Saptamirt Loha',hi:'सप्तामृत लोहा',cat:'Loha',ind:'Digestive',rog:'Chardi, sula, acidity, jvara, mutrasanga, timira, klama, anaha, sotha.',rog_hi:'चार्डी, सुला, अम्लपित्त, ज्वरा, मुत्रसंगा, तिमिरा, क्लामा, अनाहा, सोथा।'},
+  {sr:'222',n:'Sarvjwar Har Loha',hi:'सर्वज्वरहर लौह',cat:'Loha',ind:'Fever & Immunity',rog:'Jirnajvara, liver disease, heart disease, spleen disease, all fevers.',rog_hi:'जीर्णज्वर, प्लिहरोग, यकद्रोगा, हृदयाग्र, वृद्धि, सर्व, ज्वर।'},
+  {sr:'223',n:'Rohitka Loha',hi:'रोहितका लोहा',cat:'Loha',ind:'Liver & Spleen',rog:'Liver and spleen enlargement, oedema, pandu, gonorrhea, dysentery, jaundice.',rog_hi:'यकृत और प्लीहा की वृद्धि, शोथ, पांडुरोग, विषमज्वर में बहुत लाभदायक होता है।'},
+  {sr:'224',n:'Shilajitvadi Loha',hi:'शिलाजीतवाडी लोहा',cat:'Loha',ind:'Anaemia',rog:'All types of tuberculosis, blood loss, anaemia, chronic fever, jaundice, bleeding disorders.',rog_hi:'यह सभी तरह के टीबी को खत्म करता है और खून की कमी, एनीमिया, पुराने बुखार।'},
+  {sr:'225',n:'Tapyadi Loha',hi:'ताप्यादि लोहा',cat:'Loha',ind:'Anaemia',rog:'Anaemia, jaundice, hepatomegaly, splenomegaly.',rog_hi:'एनीमिया, पीलिया, यकृत वृद्धि (हेपेटोमेगाली), स्प्लेनोमेगाली।'},
+  {sr:'226',n:'Yakrit Plihari Loha',hi:'याकृत प्लिहारी लोहा',cat:'Loha',ind:'Liver & Spleen',rog:'Udararoga, fever, pandu, kamala, sotha, halimaka, mandagni, yakrt-pliha roga.',rog_hi:'उदाररोगा, अनाहा, ज्वर, पांडु, कमला, सोथा, हलीमका, मंदाग्नि, अरुचि।'},
+  {sr:'227',n:'Kasisadi Tel',hi:'कसीसादी तेल',cat:'Tail',ind:'Digestive',rog:'Excellent in destroying hemorrhoids and piles.',rog_hi:'अशांकुरों को नष्ट, बवासीर को नष्ट करने में श्रेष्ठ होता है।'},
+  {sr:'228',n:'Dashmool Tel',hi:'दशमूल तेल',cat:'Tail',ind:'Joint & Vata',rog:'Head diseases, Vata disorders, bone and joint diseases, excess Kapha.',rog_hi:'शिरो रोग, वात रोग, तथा आस्तिगत, संधिगत और कफ प्रधान को नष्ट करता है।'},
+  {sr:'229',n:'Narayan Tel',hi:'नारायण तेल',cat:'Tail',ind:'Joint & Vata',rog:'Paralysis, facial paralysis, lockjaw, torticollis, lower back pain, rib pain.',rog_hi:'पक्षाघात, अर्दित, हनुस्तंभ, मन्यास्तंभ, कमर का दर्द, पसली का दर्द।'},
+  {sr:'230',n:'Mahanarayan Tel',hi:'महानारायण तेल',cat:'Tail',ind:'Joint & Vata',rog:'All types of rheumatic diseases.',rog_hi:'प्रकार के वात रोगों को शीघ्र नष्ट करता है।'},
+  {sr:'231',n:'Vishgarbh Tel',hi:'विषगर्भ तेल',cat:'Tail',ind:'Joint & Vata',rog:'Joint swelling, headache, numbness of half body, chronic arthritis massage.',rog_hi:'संदियों की सुजान, सर दर्द, आधा शरीर सुकना, पुराने वात रोगों में इस तेल की मालिश।'},
+  {sr:'232',n:'Mahavishgarbh Tel',hi:'महाविषगर्भ तेल',cat:'Tail',ind:'Joint & Vata',rog:'Joint inflammation, headaches, ringing in ears, paralysis of one side of body.',rog_hi:'संधियों की सूजन, सिर दर्द, कान में आवाज होना, आधा शरीर सूख जाना।'},
+  {sr:'233',n:'Marichyadi Tel',hi:'मरिच्यादि तेल',cat:'Tail',ind:'Skin & Blood',rog:'Ringworm, vitiligo, skin.',rog_hi:'दाद और सफेद कोढ़ को नाश करता है।'},
+  {sr:'234',n:'Mahamarichyadi Tel',hi:'महामरिचयदि तेल',cat:'Tail',ind:'Skin & Blood',rog:'Leprosy, swelling, numbness, rheumatism, skin rashes, ulcers.',rog_hi:'कुष्ट, सूजन, सुनबहरी, वात, देह में चट्टे निकलना और व्रण।'},
+  {sr:'235',n:'Mash Tel',hi:'माष तेल',cat:'Tail',ind:'Heart & Nerve',rog:'Ear pain, hearing impairment, blurred vision, hand tremors, head tremors, joint stiffness.',rog_hi:'कर्णशूल, मंद-श्रवण, तिमिर, हस्तकंप, शिरकंप, कलायखजज।'},
+  {sr:'236',n:'Mahamash Tel',hi:'महामाष तेल',cat:'Tail',ind:'Joint & Vata',rog:'Paralysis, lockjaw, tremors, itching, headache, tinnitus, scabies.',rog_hi:'पस्चाघात, हनुस्तंभ, अद्रित, खज्ज, शिरोगृह, कर्णनाद और कलायखज्ज।'},
+  {sr:'237',n:'Chandnadi Tel',hi:'चंदनादि तेल',cat:'Tail',ind:'Skin & Blood',rog:'Bleeding disorders, tuberculosis, fever, body odor, epilepsy, headaches.',rog_hi:'रक्त पित्त, क्षय, ज्वर, पसीना की दुर्गंध, अपस्मार, सर दर्द, धातु की विकृत।'},
+  {sr:'238',n:'Lakshadi Tel',hi:'लाक्षादि तेल',cat:'Tail',ind:'Fever & Immunity',rog:'All types of intermittent fever, cough, asthma, rhinitis, itching, body odor.',rog_hi:'समस्त विषम ज्वर, कास, श्वास, प्रतिश्याय, कंडूदेह की दुर्गंध के प्रयोग में।'},
+  {sr:'239',n:'MahaLakshadi Tel',hi:'महालाक्षादि तेल',cat:'Tail',ind:'Fever & Immunity',rog:'Chronic fever, intermittent fever, tissue fevers, burning in hands, feet, and eyes.',rog_hi:'जीर्ण ज्वर, विषमज्वर, रस-रक्तादि धातुज्वर, हाथ-पैर तथा आंखों में जलन।'},
+  {sr:'240',n:'Jatyadi Tel',hi:'जात्यादि तेल',cat:'Tail',ind:'Skin & Blood',rog:'Common wounds, chickenpox, itching, erysipelas, cuts, abrasions, skin conditions.',rog_hi:'साधारण घाव, चेचक, खुजली सुखी गीली दोनों तरह की, विसर्प, शस्त्रादि।'},
+  {sr:'241',n:'Shadbindu Tel',hi:'षडबिन्दु तेल',cat:'Tail',ind:'Respiratory',rog:'Headaches, chronic colds, frequent colds, nasal polyps, inflammation inside nose.',rog_hi:'सिर का दर्द, पुराना जुखाम, बार बार सर्दी जुखाम होना, नाक के मस्से।'},
+  {sr:'242',n:'Sri Gopal Tel',hi:'श्री गोपाल तेल',cat:'Tail',ind:'Diabetes',rog:'Improves memory, intellect, patience, cures 20 types of diabetes.',rog_hi:'स्मृति, मेघा, घृति, और बीस प्रकार के प्रमेह को नष्ट करता है।'},
+  {sr:'243',n:'BhringRaj Tel',hi:'भृंगराज तेल',cat:'Tail',ind:'Heart & Nerve',rog:'Headaches, premature graying of hair, hair loss.',rog_hi:'सिर का दर्द, बाल सफेद होना, गिरना आदि रोग में प्रयोग किया जाता है।'},
+  {sr:'244',n:'Punarnavadi Tel',hi:'पुनर्नवादि तेल',cat:'Tail',ind:'Liver & Spleen',rog:'Inflammation, jaundice, anaemia, bleeding disorders, fistula, spleen, abdominal diseases.',rog_hi:'शोथ, कामला, पांडुरोग, हलीमक, रक्तपित्त, भगंदर, प्लीहा रोग उदररोग।'},
+  {sr:'245',n:'Sat Giloy',hi:'सत गिलोय',cat:'Miscellaneous',ind:'Fever & Immunity',rog:'Chronic fever, persistent low-grade fever, excessive sweating, bleeding disorders, jaundice.',rog_hi:'यह जीर्ण-ज्वर, मंद-मंद ज्वर बने रहना, पसीना अधिक निकलना, रक्त पित्त।'},
+  {sr:'246',n:'Shudh Kuchla',hi:'शुद्ध कुचला',cat:'Miscellaneous',ind:'Joint & Vata',rog:'Hypotension, arthritis, diabetes, asthma, bronchitis, constipation.',rog_hi:'यह हाइपोटेंशन, गठिया, मधुमेह, अस्थमा, ब्रोंकाइटिस, कब्ज में उपयोगी।'},
+  {sr:'247',n:'Gandhak Rasayan',hi:'गंधक रसायन',cat:'Miscellaneous',ind:'Skin & Blood',rog:'Leprosy, ulcers, colic, indigestion, stomach ailments, increases semen, strength.',rog_hi:'इसके सेवन से कुष्ठ रोग, अल्सर, पेट दर्द, अपच और पेट की दूसरी बीमारियां ठीक।'},
+  {sr:'248',n:'Shudh Shilajit',hi:'शुद्ध शिलाजीत',cat:'Miscellaneous',ind:'Joint & Vata',rog:'Lumbago, arthritis, rheumatism, scrofula, tuberculosis, gout, whooping cough.',rog_hi:'यह कटिशूल, संधिगत, वातरोग, गंडमाला, क्षय, वातरक्त, काली खांसी।'},
+  {sr:'249',n:'Shudh Bhilawa',hi:'शुद्ध भिलावा',cat:'Miscellaneous',ind:'Respiratory',rog:'Respiratory diseases, chronic cough, catarrh, phlegm, indigestion.',rog_hi:'स्वांश रोग, चिरस्थायी कास, प्रतिश्याय, कफजन्य, और मंदाग्नि रोगों में।'},
+  {sr:'250',n:'Shudh Gandhank',hi:'शुद्ध गंधंक',cat:'Miscellaneous',ind:'Skin & Blood',rog:'All types of leprosy, fistulas, colic, indigestion, stomach ailments.',rog_hi:'सभी प्रकार के कुष्ट, नासूर-भगंदर, शूल अग्निमांध, पेट की बीमारियां।'},
+  {sr:'253',n:'Shudh Hingul',hi:'शुद्ध हिंगुल',cat:'Miscellaneous',ind:'Diabetes',rog:'Overcomes diabetes and leprosy, increases appetite and strength, enhances intellect.',rog_hi:'यह मेह और कोढ़ को हारता है, रुचि तथा बल करता, मेघाशक्ति तथा अग्नि को बढ़ाता है।'},
+  {sr:'254',n:'Shudh Hartal',hi:'शुद्ध हड़ताल',cat:'Miscellaneous',ind:'Digestive',rog:'Boosts digestive enzymes, eases digestion, aids elimination of waste, promotes gut health.',rog_hi:'पाचन और विषहरण को बढ़ावा देता है, पाचन एंजाइमों को बढ़ाता है।'},
+  {sr:'255',n:'Shudh Mencil',hi:'शुद्ध मेनसिल',cat:'Miscellaneous',ind:'Heart & Nerve',rog:'Ghost possession, hysteria, fear, poisoning, breathing problems, cough.',rog_hi:'भूत-प्रेत बाधा, हिस्टेरिया, डर, ज़हर, सांस लेने में दिक्कत और खांसी।'},
+  {sr:'256',n:'Para Gandhak Kajli',hi:'पारा गंधक काजली',cat:'Miscellaneous',ind:'Fever & Immunity',rog:'Kajjali — base for Ayurvedic herb-mineral medicines.',rog_hi:'कज्जली का उपयोग आयुर्वेदिक जड़ी-बूटी-खनिज दवाओं के लिए आधार के रूप में।'},
+  {sr:'257',n:'Mulikshar',hi:'मुलीक्षार',cat:'Miscellaneous',ind:'Kidney & Urinary',rog:'Anaemia, jaundice, oedema, kidney stones, urinary retention, dysuria, glycosuria.',rog_hi:'यह क्षार पांडु, कामला, शोथ, अश्मरी, मूत्राघात, मूत्रकृच्छ, मूत्रशर्करा।'},
+  {sr:'258',n:'Shudh Dhatoora Bheej',hi:'शुद्ध धतूरा बीज',cat:'Miscellaneous',ind:'Digestive',rog:'Intestinal worms, external parasites, skin diseases, body fatigue.',rog_hi:'उदरकृमि बाह्यकृमियों को नष्ट करता है, त्वचा के रोगों को शांत करना।'},
+  {sr:'259',n:'Shudh Jamal Ghota',hi:'शुद्ध जमाल घोटा',cat:'Miscellaneous',ind:'Digestive',rog:'Constipation, intestinal worms, baldness.',rog_hi:'कब्ज, पेट में कीड़े और गंजापन।'},
+  {sr:'260',n:'Yavkshar',hi:'यवक्षर',cat:'Miscellaneous',ind:'Digestive',rog:'Kapha-Vata diseases, anaemia, heart disease, IBS, spleen and liver disorders, kidney stones.',rog_hi:'यह कटु, उष्णवीर्य, सर तथा कफ, वात, पांडुरोग, हृदयरोग, ग्रहणीरोग।'},
+  {sr:'261',n:'Shilajit Powder',hi:'शिलाजीत पाउडर',cat:'Miscellaneous',ind:'Joint & Vata',rog:'Lumbago, arthritis, rheumatism, scrofula, tuberculosis, gout, whooping cough.',rog_hi:'यह कटिशूल, संधिगत, वातरोग, गंडमाला, क्षय, वातरक्त, काली खांसी।'},
+  {sr:'262',n:'Shilajit Resin',hi:'शिलाजीत रेसिन',cat:'Miscellaneous',ind:'Joint & Vata',rog:'Lumbago, arthritis, rheumatism, scrofula, tuberculosis, gout, whooping cough.',rog_hi:'यह कटिशूल, संधिगत, वातरोग, गंडमाला, क्षय, वातरक्त, काली खांसी।'},
+  {sr:'263',n:'Jawahar Mohra',hi:'जवाहर मोहरा',cat:'Pishti-Parpati',ind:'Heart & Nerve',rog:'Strengthens heart, palpitations, irregular heartbeat, heart weakness, shortness of breath.',rog_hi:'यह हृदय को बल देने वाला, दिल की घबराहट, हृदय की धड़कन, हृदय की दुर्बलता।'},
+  {sr:'264',n:'Aamawatari Ras',hi:'आम्वतारी रस',cat:'Ras-Rasayan',ind:'Joint & Vata',rog:'Vata disorders, rheumatism, swelling and needle-like pain in hands, feet, entire body.',rog_hi:'वाट-दोष, आमवात रोग, हाथ-पैरों तथा सारे शरीर में सूजन और सूई पीड़ा।'},
+  {sr:'265',n:'Tal Sindur',hi:'ताल सिन्दूर',cat:'Ras-Rasayan',ind:'Joint & Vata',rog:'All types of Vata and Kapha disorders.',rog_hi:'यह सभी प्रकार के वात और कफ के रोगों को नष्ट करता है।'},
+];
+
+/* ═══════════════════════════════════
+   STATE
+═══════════════════════════════════ */
+let activeCat = 'All';
+let activeAud = 'all';
+let viewMode  = 'g';
+let sheetData = {};
+let sheetOk   = false;
+
+/* ═══════════════════════════════════
+   GOOGLE SHEET FETCH
+═══════════════════════════════════ */
+function parseCSV(text){
+  const lines = text.trim().split('\n');
+  if(lines.length < 2) return [];
+  const h = lines[0].split(',').map(x=>x.trim().replace(/^"|"$/g,''));
+  return lines.slice(1).map(line=>{
+    const vals = [];
+    let cur='', inQ=false;
+    for(const ch of line){
+      if(ch==='"'){ inQ=!inQ; }
+      else if(ch===','&&!inQ){ vals.push(cur.trim()); cur=''; }
+      else cur+=ch;
+    }
+    vals.push(cur.trim());
+    const row={};
+    h.forEach((k,i)=>{ row[k]=(vals[i]||'').replace(/^"|"$/g,'').trim(); });
+    return row;
+  });
+}
+
+async function fetchSheet(){
+  setSyncState('loading','Syncing rates…');
+  if(!SHEET_CSV_URL){ setSyncState('demo','No sheet connected · Sample data'); return; }
+  try{
+    const res=await fetch(SHEET_CSV_URL);
+    if(!res.ok) throw new Error();
+    const rows = parseCSV(await res.text());
+    sheetData={};
+    rows.forEach(r=>{ if(r[COL.SR]) sheetData[r[COL.SR].trim()]=r; });
+    sheetOk=true;
+    setSyncState('live','Rates live · '+new Date().toLocaleTimeString());
+    render();
+  }catch(e){ setSyncState('error','Sheet error · Default rates shown'); }
+}
+
+function setSyncState(s,t){
+  const dot=document.getElementById('syncDot'),txt=document.getElementById('syncText');
+  dot.className='sync-dot'; if(s==='live')dot.classList.add('live'); else if(s==='loading')dot.classList.add('loading'); else if(s==='error')dot.classList.add('error');
+  txt.textContent=t;
+}
+
+/* ═══════════════════════════════════
+   HELPERS
+═══════════════════════════════════ */
+function getCatConf(n){ return CATS.find(c=>c.n===n)||CATS[1]; }
+function getProdData(sr,cat,name){
+  if(PROD_OVERRIDES[name]) return {...PROD_OVERRIDES[name],rate:null,rateUnit:null};
+  if(sheetOk&&sheetData[sr]){
+    const r=sheetData[sr];
+    return {qty:r[COL.MOQ_QTY]||'—',pack:r[COL.MOQ_UNIT]||'—',format:r[COL.CAT]||cat,packSizes:r[COL.PACK_SIZES]||'—',notes:r[COL.NOTES]||'',rate:r[COL.RATE]||null,rateUnit:r[COL.RATE_UNIT]||''};
+  }
+  const def=CAT_MOQ[cat]||{qty:'1 Kg',pack:'As required',format:'Various',packSizes:'As required',notes:''};
+  return {...def,rate:null,rateUnit:null};
+}
+
+/* Audience filter — just changes display emphasis, not filtering */
+function setAud(a,el){
+  activeAud=a;
+  document.querySelectorAll('.aud-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  render();
+}
+
+/* ═══════════════════════════════════
+   BUILD CATEGORY PILLS
+═══════════════════════════════════ */
+function buildPills(){
+  document.getElementById('catPills').innerHTML=CATS.map(c=>`
+    <button class="pill${c.isBs?' best':''} ${c.n===activeCat?'active':''}"
+      onclick="setCat('${c.n.replace(/'/g,"\\'")}')">
+      <span class="pill-dot" style="background:${c.c}"></span>${c.e} ${c.n}
+    </button>`).join('');
+}
+function setCat(c){ activeCat=c; buildPills(); render(); }
+
+/* ═══════════════════════════════════
+   SET VIEW
+═══════════════════════════════════ */
+function setV(v){
+  viewMode=v;
+  document.getElementById('pg').className='grid'+(v==='l'?' list':'');
+  document.getElementById('gb').className='vt'+(v==='g'?' active':'');
+  document.getElementById('lb').className='vt'+(v==='l'?' active':'');
+}
+
+/* ═══════════════════════════════════
+   RENDER GRID
+═══════════════════════════════════ */
+function render(){
+  const s=document.getElementById('si').value.toLowerCase();
+  const catF=document.getElementById('catF').value;
+  const indF=document.getElementById('indF').value;
+  const srt=document.getElementById('srt').value;
+
+  let list=P.filter(p=>{
+    const isBs=BEST_SELLERS.includes(p.n);
+    const mc=activeCat==='Best Sellers'?isBs:(activeCat==='All'||p.cat===activeCat);
+    const ms=!s||[p.n,p.hi,p.rog,p.rog_hi,p.ind].some(x=>x.toLowerCase().includes(s));
+    const mcat=!catF||p.cat===catF;
+    const mind=!indF||p.ind===indF;
+    return mc&&ms&&mcat&&mind;
+  });
+
+  if(srt==='az') list.sort((a,b)=>a.n.localeCompare(b.n));
+  if(srt==='sr') list.sort((a,b)=>parseInt(a.sr)-parseInt(b.sr));
+  if(srt==='rate_asc'||srt==='rate_desc'){
+    list.sort((a,b)=>{
+      const ra=parseFloat((sheetData[a.sr]||{})[COL.RATE])||0;
+      const rb=parseFloat((sheetData[b.sr]||{})[COL.RATE])||0;
+      return srt==='rate_asc'?ra-rb:rb-ra;
+    });
+  }
+
+  document.getElementById('cnt').textContent=list.length;
+
+  if(!list.length){
+    document.getElementById('pg').innerHTML=`
+      <div class="nores">
+        <div class="nores-icon">🌿</div>
+        <div class="nores-title">No products found</div>
+        <div class="nores-sub">Try adjusting your search or filters</div>
+      </div>`;
+    return;
+  }
+
+  document.getElementById('pg').innerHTML=list.map(p=>{
+    const cc=getCatConf(p.cat);
+    const isBs=BEST_SELLERS.includes(p.n);
+    const ucs=extractUC(p.rog,p.ind,p.sr);
+    const chipHtml=ucs.map(k=>{const t=ucStyle(k);return `<span class="chip" style="background:${t.bg};color:${t.tx}"><span class="chip-en">${t.en}</span>${t.hi?`<span class="chip-hi">${t.hi}</span>`:''}</span>`;}).join('');
+    const pd=getProdData(p.sr,p.cat,p.n);
+    const rateBadge=pd.rate&&pd.rate!==''
+      ?`<div class="rate-badge has">₹${Number(pd.rate).toLocaleString('en-IN')} / ${pd.rateUnit||pd.pack}</div>`
+      :``;
+    const msg=encodeURIComponent(`Hello Chand Aushdhalaya, I am interested in bulk enquiry for: ${p.n} (${p.cat}). Please share pricing, MOQ and availability.`);
+    const en=p.n.replace(/'/g,"\\'"), ec=p.cat.replace(/'/g,"\\'");
+    return `<div class="card${isBs?' bestseller':''}">
+      <div class="card-band" style="background:${cc.c}"></div>
+      <div class="card-img" style="background:${cc.bg}">
+        <div class="card-img-bg" style="background-image:radial-gradient(circle, ${cc.c}22 1px, transparent 1px);background-size:12px 12px"></div>
+        <span class="card-emoji">${cc.e}</span>
+        ${isBs?'<span class="bs-ribbon">⭐ Best Seller</span>':''}
+        ${rateBadge}
+      </div>
+      <div class="card-body">
+        <div class="card-cat" style="background:${cc.bg};color:${cc.c}">${cc.e} ${p.cat}</div>
+        <div class="card-name">${p.n}</div>
+        <div class="card-name-hi">${p.hi}</div>
+        <div class="chips">${chipHtml}</div>
+        <div class="rog-preview">${p.rog.length>80?p.rog.slice(0,77)+'…':p.rog}</div>
+        <div class="card-footer">
+          <div>
+            <div class="moq-label">Min. Order</div>
+            <div class="moq-val">${pd.qty}</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-moq" onclick="openSheet('${p.sr}','${en}','${p.hi}','${ec}',event)">📦 MOQ</button>
+            <button class="btn-enq" onclick="window.open('https://wa.me/919999591429?text=${msg}','_blank')">📲 Enquire</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════
+   OPEN MOQ SHEET
+═══════════════════════════════════ */
+function openSheet(sr,name,nameHi,cat,event){
+  if(event) event.stopPropagation();
+  const cc=getCatConf(cat);
+  const p=P.find(x=>x.sr===sr)||{};
+  const pd=getProdData(sr,cat,name);
+
+  document.getElementById('shCat').textContent=cc.e+' '+cat;
+  document.getElementById('shCat').style.cssText=`background:${cc.bg};color:${cc.c}`;
+  document.getElementById('shName').textContent=name;
+  document.getElementById('shNameHi').textContent=nameHi;
+
+  const rc=document.getElementById('rateCard');
+  const rEl=document.getElementById('shRate');
+  const rPer=document.getElementById('shRatePer');
+  if(pd.rate&&pd.rate!==''){
+    rc.className='rate-card'; rEl.className='rate-big';
+    rEl.textContent='₹'+Number(pd.rate).toLocaleString('en-IN');
+    rPer.textContent='per '+(pd.rateUnit||pd.pack||'unit')+' · bulk B2B rate';
+  } else {
+    rc.className='rate-card no-rate'; rEl.className='rate-big contact';
+    rEl.textContent='Contact for Rate'; rPer.textContent=sheetOk?'Not listed in sheet yet':'Connect sheet to show rates';
+  }
+
+  document.getElementById('shWarn').className='sheet-warn'+(sheetOk?'':' show');
+
+  document.getElementById('shRows').innerHTML=[
+    ['Min. Order Qty',pd.qty],
+    ['Pack / Unit Size',pd.pack],
+    ['Supply Format',pd.format],
+    ['Pack Sizes Available',pd.packSizes],
+  ].map(([l,v])=>`<div class="sheet-row"><span class="sr-label">${l}</span><span class="sr-value">${v}</span></div>`).join('');
+
+  document.getElementById('shNote').textContent=pd.notes||'';
+
+  const usesHtml=p.rog||p.rog_hi ? `
+    <div class="sheet-uses-title">Therapeutic Uses</div>
+    <div class="uses-row" style="margin-bottom:8px">
+      <span class="uses-lang">EN</span>
+      <span class="uses-text">${p.rog||'—'}</span>
+    </div>
+    <div class="uses-row">
+      <span class="uses-lang">हि</span>
+      <span class="uses-text">${p.rog_hi||'—'}</span>
+    </div>` : '';
+  document.getElementById('shUses').innerHTML=usesHtml;
+
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeSheet(e){ if(e.target===document.getElementById('overlay')) document.getElementById('overlay').classList.remove('open'); }
+
+/* ═══════════════════════════════════════════════════════
+   ANALYTICS ENGINE — Firebase Firestore
+   All events written to Firestore in real time.
+   Admin dashboard reads aggregated data from all users.
+   Collection structure:
+     /products/{sr}     → per-product aggregated counters
+     /daily/{YYYY-MM-DD} → daily counters
+     /categories/{cat}  → per-category counters
+     /searches/{term}   → search term counts
+     /sessions/{date}   → daily session counts
+═══════════════════════════════════════════════════════ */
+
+/* ── localStorage fallback ── */
+const AK = 'ca_analytics';
+function aLoad(){ try{ return JSON.parse(localStorage.getItem(AK))||aFresh(); }catch(e){ return aFresh(); } }
+function aFresh(){ return { sessions:0, totalViews:0, products:{}, categories:{}, searches:{}, daily:{}, lastSeen:null }; }
+function aSave(d){ try{ localStorage.setItem(AK, JSON.stringify(d)); }catch(e){} }
+function aToday(){ return new Date().toISOString().slice(0,10); }
+
+/* ── Firestore write helpers (use globals set by module script) ── */
+async function fsWrite(collection, docId, data){
+  if(!window._fsReady) return;
+  try{
+    const ref = window._fsDoc(window._fsDb, collection, docId);
+    await window._fsSetDoc(ref, data, { merge: true });
+  }catch(e){ console.warn('Firestore write failed:', e.message); }
+}
+function fsInc(v){ return window._fsIncrement ? window._fsIncrement(v) : v; }
+
+function sanitize(s){ return String(s).replace(/[^a-zA-Z0-9\u0900-\u097F\-_]/g,'-').slice(0,60); }
+
+async function fsIncProduct(sr, name, cat, field){
+  await fsWrite('products', sr, { name, cat, [field]: fsInc(1) });
+}
+async function fsIncDaily(field){
+  await fsWrite('daily', aToday(), { [field]: fsInc(1), date: aToday() });
+}
+async function fsIncCat(cat, field, val){
+  await fsWrite('categories', sanitize(cat), { name: cat, [field]: fsInc(val||1) });
+}
+async function fsLogSearch(term){
+  await fsWrite('searches', sanitize(term), { term, count: fsInc(1) });
+}
+async function fsSession(){
+  await fsWrite('sessions', aToday(), { count: fsInc(1), date: aToday() });
+}
+
+/* ── Init session ── */
+(function(){
+  const d = aLoad(), today = aToday();
+  if(d.lastSeen !== today){
+    d.sessions = (d.sessions||0) + 1;
+    d.lastSeen = today;
+    /* Wait for firebase ready then log session */
+    if(window._fsReady) fsSession();
+    else window.addEventListener('firebase-ready', fsSession, { once: true });
+  }
+  if(!d.daily[today]) d.daily[today] = {views:0, moq:0, wa:0};
+  aSave(d);
+})();
+
+/* ── Track product card view ── */
+function aView(sr, name, cat){
+  const d = aLoad(), today = aToday();
+  if(!d.products[sr]) d.products[sr] = {views:0, moqOpens:0, waClicks:0, name, cat};
+  d.products[sr].views++;
+  d.totalViews = (d.totalViews||0) + 1;
+  if(!d.daily[today]) d.daily[today] = {views:0, moq:0, wa:0};
+  d.daily[today].views++;
+  aSave(d);
+  fsIncProduct(sr, name, cat, 'views');
+  fsIncDaily('views');
+}
+
+/* ── Track category click ── */
+function aCatClick(cat){
+  const d = aLoad();
+  if(!d.categories[cat]) d.categories[cat] = {clicks:0, scrollMs:0};
+  d.categories[cat].clicks++;
+  aSave(d);
+  fsIncCat(cat, 'clicks');
+}
+
+/* ── Track MOQ open ── */
+function aMOQ(sr, name, cat){
+  const d = aLoad(), today = aToday();
+  if(!d.products[sr]) d.products[sr] = {views:0, moqOpens:0, waClicks:0, name, cat};
+  d.products[sr].moqOpens++;
+  if(!d.daily[today]) d.daily[today] = {views:0, moq:0, wa:0};
+  d.daily[today].moq++;
+  aSave(d);
+  fsIncProduct(sr, name, cat, 'moqOpens');
+  fsIncDaily('moq');
+}
+
+/* ── Track WhatsApp click ── */
+function aWA(sr, name, cat){
+  const d = aLoad(), today = aToday();
+  if(!d.products[sr]) d.products[sr] = {views:0, moqOpens:0, waClicks:0, name, cat};
+  d.products[sr].waClicks++;
+  if(!d.daily[today]) d.daily[today] = {views:0, moq:0, wa:0};
+  d.daily[today].wa++;
+  aSave(d);
+  fsIncProduct(sr, name, cat, 'waClicks');
+  fsIncDaily('wa');
+}
+
+/* ── Track search ── */
+function aSearch(term){
+  if(!term || term.length < 2) return;
+  const d = aLoad(), t = term.toLowerCase().trim();
+  d.searches[t] = (d.searches[t]||0) + 1;
+  aSave(d);
+  fsLogSearch(t);
+}
+
+/* ── Scroll tracker ── */
+let _catScrollTimer = null, _catScrollStart = null, _scrollActiveCat = null;
+function aStartScroll(cat){ _scrollActiveCat = cat; _catScrollStart = Date.now(); }
+function aStopScroll(){
+  if(!_scrollActiveCat || !_catScrollStart) return;
+  const ms = Date.now() - _catScrollStart;
+  if(ms < 200 || ms > 60000){ _scrollActiveCat = null; return; }
+  const d = aLoad();
+  if(!d.categories[_scrollActiveCat]) d.categories[_scrollActiveCat] = {clicks:0, scrollMs:0};
+  d.categories[_scrollActiveCat].scrollMs += ms;
+  aSave(d);
+  fsIncCat(_scrollActiveCat, 'scrollMs', ms);
+  _scrollActiveCat = null; _catScrollStart = null;
+}
+
+/* Observe which cards enter viewport → log view */
+const _viewObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const sr   = e.target.dataset.sr;
+      const name = e.target.dataset.name;
+      const cat  = e.target.dataset.cat;
+      if(sr) aView(sr, name, cat);
+      _viewObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+
+/* Patch render() to add data attrs + observe cards */
+const _origRender = render;
+render = function(){
+  _origRender();
+  document.querySelectorAll('.card').forEach(card=>{
+    const nameEl = card.querySelector('.card-name');
+    const catEl  = card.querySelector('.card-cat');
+    const moqBtn = card.querySelector('.btn-moq');
+    const enqBtn = card.querySelector('.btn-enq');
+    if(!nameEl) return;
+    const name = nameEl.textContent.trim();
+    const p    = P.find(x=>x.n===name);
+    if(!p) return;
+    card.dataset.sr   = p.sr;
+    card.dataset.name = p.n;
+    card.dataset.cat  = p.cat;
+    _viewObs.observe(card);
+  });
+
+  /* Scroll time: start when grid changes */
+  aStopScroll();
+  aStartScroll(activeCat);
+};
+
+/* Patch setCat to track category clicks */
+const _origSetCat = setCat;
+setCat = function(c){
+  aStopScroll();
+  aCatClick(c);
+  _origSetCat(c);
+  aStartScroll(c);
+};
+
+/* Patch openSheet to track MOQ opens */
+const _origOpenSheet = openSheet;
+openSheet = function(sr, name, nameHi, cat, event){
+  aMOQ(sr, name, cat);
+  _origOpenSheet(sr, name, nameHi, cat, event);
+};
+
+/* Patch WhatsApp buttons — intercept via delegation */
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('.btn-enq');
+  if(!btn) return;
+  const card = btn.closest('.card');
+  if(!card) return;
+  aWA(card.dataset.sr, card.dataset.name, card.dataset.cat);
+}, true);
+
+/* Track searches with debounce */
+let _searchDebounce = null;
+document.getElementById('si').addEventListener('input', function(){
+  clearTimeout(_searchDebounce);
+  const term = this.value.trim();
+  _searchDebounce = setTimeout(()=>{ if(term.length>=2) aSearch(term); }, 900);
+});
+
+/* Stop scroll timer on visibility change */
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden) aStopScroll();
+  else aStartScroll(_scrollActiveCat||activeCat);
+});
+
+/* ── HEAT OVERLAY ── */
+let heatVisible = false;
+
+function buildHeatOverlay(){
+  const d       = aLoad();
+  const prods   = d.products || {};
+  const cats    = d.categories || {};
+
+  /* Score = views*1 + moqOpens*3 + waClicks*5 */
+  const score   = sr => {
+    const p = prods[sr];
+    if(!p) return 0;
+    return (p.views||0) + (p.moqOpens||0)*3 + (p.waClicks||0)*5;
+  };
+  const maxScore = Math.max(1, ...Object.keys(prods).map(score));
+
+  /* Heat color: green scale */
+  const heatColor = (s, max) => {
+    const pct = Math.min(s/max, 1);
+    if(pct === 0) return null;
+    const r = Math.round(45  + pct*210);
+    const g = Math.round(90  + pct*30);
+    const b = Math.round(39  + pct*10);
+    return `rgba(${r},${g},${b},${0.15 + pct*0.55})`;
+  };
+
+  /* Overlay badges on each card */
+  document.querySelectorAll('.card').forEach(card=>{
+    const sr = card.dataset.sr;
+    const s  = score(sr);
+    const col= heatColor(s, maxScore);
+
+    /* Remove old badge */
+    card.querySelector('.heat-badge')?.remove();
+    card.querySelector('.heat-overlay-bg')?.remove();
+
+    if(!heatVisible) return;
+    if(s === 0 && !heatVisible) return;
+
+    /* Overlay tint */
+    const tint = document.createElement('div');
+    tint.className = 'heat-overlay-bg';
+    tint.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:10;border-radius:var(--r-card);background:${col||'transparent'};transition:background .3s;`;
+    card.appendChild(tint);
+
+    /* Score badge */
+    if(s > 0){
+      const badge = document.createElement('div');
+      badge.className = 'heat-badge';
+      const pct = s/maxScore;
+      const emoji = pct > .7 ? '🔥' : pct > .4 ? '♨️' : '·';
+      badge.style.cssText = `position:absolute;top:6px;left:6px;z-index:20;background:rgba(0,0,0,.7);color:#fff;font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;pointer-events:none;line-height:1.4;`;
+      badge.textContent = `${emoji} ${s}`;
+      card.style.position = 'relative';
+      card.appendChild(badge);
+    }
+  });
+}
+
+
+/* FAB button */
+const fab = document.createElement('button');
+fab.id = 'heat-fab';
+fab.title = 'Toggle heat overlay';
+fab.innerHTML = '🔥';
+fab.style.cssText = `position:fixed;bottom:70px;right:16px;z-index:250;width:42px;height:42px;border-radius:50%;border:none;background:#2D5A27;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:all .2s;display:flex;align-items:center;justify-content:center;`;
+fab.addEventListener('click', ()=>{
+  heatVisible = !heatVisible;
+  fab.style.background = heatVisible ? '#C5A059' : '#2D5A27';
+  fab.title = heatVisible ? 'Hide heat overlay' : 'Show heat overlay';
+  buildHeatOverlay();
+});
+document.body.appendChild(fab);
+
+/* Rebuild overlay whenever grid re-renders */
+const _origRender2 = render;
+render = function(){
+  _origRender2();
+  if(heatVisible) setTimeout(buildHeatOverlay, 50);
+};
+
+/* ── ADMIN PANEL OPENER — global scope ── */
+function openAdminPanel(){
+  var styles = document.getElementById('admin-styles');
+  var panel  = document.getElementById('admin-panel');
+  if(styles) styles.removeAttribute('disabled');
+  if(panel)  { panel.style.display = 'block'; document.body.style.overflow = 'hidden'; }
+}
+
+/* ── Wire admin button ── */
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('admin-login-btn');
+  if(btn) btn.addEventListener('click', openAdminPanel);
+});
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+buildPills();
+fetchSheet();
+render();
+setInterval(fetchSheet, 5*60*1000);
+</script>
+
+<!-- ═══════════ ADMIN PANEL ═══════════ -->
+<style id="admin-styles" disabled>
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --green:#2D5A27; --green-lt:#3A7033; --green-2:#4A8A42;
+  --gold:#C5A059;  --gold-pale:#FBF5E6;
+  --ink:#2B2B2B;   --ink-60:rgba(43,43,43,.6); --ink-12:rgba(43,43,43,.12); --ink-06:rgba(43,43,43,.06);
+  --paper:#FDFBF7; --cream:#F5F2EC; --white:#FFFFFF;
+  --r:10px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* ── AUTH GATE ── */
+#auth-gate{position:fixed;inset:0;background:var(--green);display:flex;align-items:center;justify-content:center;z-index:999;}
+#auth-gate.hidden{display:none;}
+.auth-box{background:var(--white);border-radius:16px;padding:32px 28px;width:min(340px,90vw);text-align:center;}
+.auth-logo{font-size:28px;font-weight:700;color:var(--green);margin-bottom:4px;}
+.auth-sub{font-size:11px;color:var(--ink-60);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;}
+.auth-label{font-size:11px;font-weight:500;color:var(--ink-60);text-align:left;margin-bottom:5px;}
+.auth-input{width:100%;padding:10px 12px;border:1px solid var(--ink-12);border-radius:8px;font-family:inherit;font-size:14px;outline:none;margin-bottom:12px;transition:border-color .2s;}
+.auth-input:focus{border-color:var(--green);}
+.auth-btn{width:100%;padding:11px;background:var(--green);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;}
+.auth-btn:hover{background:var(--green-lt);}
+.auth-err{font-size:11px;color:#B00020;margin-top:8px;display:none;}
+
+/* ── HEADER ── */
+.hdr{background:var(--green);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.hdr-brand{color:var(--gold);font-size:16px;font-weight:700;letter-spacing:-.2px;}
+.hdr-sub{color:rgba(255,255,255,.5);font-size:10px;margin-top:1px;letter-spacing:.5px;}
+.hdr-actions{display:flex;gap:8px;align-items:center;}
+.hdr-btn{background:rgba(255,255,255,.1);border:.5px solid rgba(255,255,255,.2);border-radius:7px;padding:6px 12px;font-family:inherit;font-size:11px;color:rgba(255,255,255,.8);cursor:pointer;transition:background .2s;}
+.hdr-btn:hover{background:rgba(255,255,255,.2);}
+.hdr-btn.danger{background:rgba(255,60,60,.15);border-color:rgba(255,60,60,.3);color:#FFB0B0;}
+
+/* ── MAIN ── */
+.main{padding:14px 14px 60px;}
+
+/* Metric cards */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+.mc{background:var(--white);border:1px solid var(--ink-12);border-radius:var(--r);padding:12px 14px;}
+.mc-lbl{font-size:10px;font-weight:500;color:var(--ink-60);letter-spacing:.3px;margin-bottom:4px;}
+.mc-val{font-size:24px;font-weight:700;color:var(--ink);line-height:1;}
+.mc-sub{font-size:10px;color:var(--green);margin-top:3px;}
+
+/* Section */
+.sec{background:var(--white);border:1px solid var(--ink-12);border-radius:var(--r);margin-bottom:12px;overflow:hidden;}
+.sec-hdr{padding:11px 14px;border-bottom:1px solid var(--ink-06);display:flex;align-items:center;justify-content:space-between;}
+.sec-title{font-size:11px;font-weight:600;color:var(--ink);letter-spacing:.3px;}
+.sec-badge{font-size:9px;font-weight:500;background:var(--cream);border:1px solid var(--ink-12);border-radius:6px;padding:2px 7px;color:var(--ink-60);}
+.sec-body{padding:12px 14px;}
+
+/* Category heatmap */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;}
+.cat-cell{border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:3px;}
+.cat-name{font-size:10px;font-weight:600;color:#fff;line-height:1.2;}
+.cat-stats{display:flex;gap:8px;margin-top:2px;}
+.cat-stat{font-size:9px;color:rgba(255,255,255,.75);}
+.heat-bar-wrap{margin-top:4px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden;}
+.heat-bar-fill{height:100%;background:rgba(255,255,255,.8);border-radius:2px;}
+
+/* Product table */
+.prod-table{width:100%;border-collapse:collapse;}
+.pt-head th{font-size:9px;font-weight:600;color:var(--ink-60);text-align:left;padding:6px 8px;border-bottom:1px solid var(--ink-12);letter-spacing:.3px;text-transform:uppercase;}
+.pt-head th.right{text-align:right;}
+.pt-row td{font-size:11px;padding:8px;border-bottom:.5px solid var(--ink-06);vertical-align:top;}
+.pt-row:last-child td{border-bottom:none;}
+.pt-name{font-weight:500;color:var(--ink);}
+.pt-cat{font-size:9px;color:var(--ink-60);margin-top:1px;}
+.pt-num{text-align:right;font-weight:500;color:var(--ink);}
+.pt-enq{text-align:right;font-weight:600;color:var(--green);}
+.heat-pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:9px;font-weight:700;text-align:right;}
+.score-bar{height:6px;background:var(--cream);border-radius:3px;overflow:hidden;margin-top:3px;min-width:60px;}
+.score-fill{height:100%;background:var(--green);border-radius:3px;}
+
+/* Search cloud */
+.search-cloud{display:flex;flex-wrap:wrap;gap:6px;}
+.s-tag{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:5px;}
+.s-count{font-size:9px;font-weight:700;opacity:.8;}
+
+/* Daily chart */
+.day-chart{display:flex;align-items:flex-end;gap:4px;height:80px;}
+.day-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.day-bar{width:100%;border-radius:3px 3px 0 0;min-height:3px;transition:height .3s;}
+.day-label{font-size:8px;color:var(--ink-60);white-space:nowrap;}
+
+/* Funnel */
+.funnel-rows{display:flex;flex-direction:column;gap:6px;}
+.fn-row{display:flex;align-items:center;gap:8px;}
+.fn-label{font-size:10px;color:var(--ink-60);width:80px;flex-shrink:0;}
+.fn-track{flex:1;height:18px;background:var(--cream);border-radius:4px;overflow:hidden;}
+.fn-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 7px;}
+.fn-val{font-size:10px;font-weight:600;color:#fff;}
+.fn-pct{font-size:10px;color:var(--ink-60);width:36px;text-align:right;flex-shrink:0;}
+
+/* Empty state */
+.empty{text-align:center;padding:28px;color:var(--ink-60);}
+.empty-icon{font-size:28px;margin-bottom:8px;}
+.empty-txt{font-size:12px;}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--ink-12);margin-bottom:14px;}
+.tab{padding:9px 14px;font-size:11px;font-weight:500;cursor:pointer;color:var(--ink-60);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .18s;}
+.tab.active{color:var(--green);border-bottom-color:var(--green);font-weight:600;}
+.tab-panel{display:none;} .tab-panel.active{display:block;}
+
+</style>
+<div id="admin-panel" style="display:none;position:fixed;inset:0;z-index:9999;overflow-y:auto;background:#F5F2EC;">
+
+
+<!-- Auth gate -->
+<div id="auth-gate">
+  <div class="auth-box">
+    <div class="auth-logo">चाँद</div>
+    <div class="auth-sub">Analytics · Admin Access</div>
+    <div class="auth-label">Password</div>
+    <input class="auth-input" id="pw-input" type="password" placeholder="Enter admin password" autocomplete="current-password">
+    <button class="auth-btn" onclick="checkPassword()">Access Dashboard</button>
+    <div class="auth-err" id="pw-err">Incorrect password. Try again.</div>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="hdr">
+  <div>
+    <div class="hdr-brand">Chand Aushdhalaya</div>
+    <div class="hdr-sub">Analytics Dashboard</div>
+  </div>
+  <div class="hdr-actions">
+    <button class="hdr-btn" onclick="exportData()">⬇ Export</button>
+    <button class="hdr-btn danger" onclick="confirmReset()">↺ Reset</button>
+  </div>
+</div>
+
+<div class="main" id="main-content">
+
+  <!-- Metrics -->
+  <div id="loading-state" style="text-align:center;padding:24px;font-size:12px;color:var(--ink-60);">⏳ Loading data from Firestore…</div>
+  <div class="metrics" id="metrics"></div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('overview',this)">Overview</div>
+    <div class="tab" onclick="switchTab('products',this)">Products</div>
+    <div class="tab" onclick="switchTab('categories',this)">Categories</div>
+    <div class="tab" onclick="switchTab('searches',this)">Searches</div>
+  </div>
+
+  <!-- OVERVIEW TAB -->
+  <div class="tab-panel active" id="tab-overview">
+    <!-- Daily chart -->
+    <div class="sec" style="margin-bottom:12px;">
+      <div class="sec-hdr"><span class="sec-title">Daily Activity — Last 14 Days</span></div>
+      <div class="sec-body">
+        <div style="display:flex;gap:12px;margin-bottom:10px;">
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-60);"><span style="width:10px;height:10px;border-radius:2px;background:var(--green);display:inline-block;"></span>Views</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-60);"><span style="width:10px;height:10px;border-radius:2px;background:var(--gold);display:inline-block;"></span>MOQ Opens</span>
+          <span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--ink-60);"><span style="width:10px;height:10px;border-radius:2px;background:#B00020;display:inline-block;"></span>WA Enquiries</span>
+        </div>
+        <div class="day-chart" id="day-chart"></div>
+      </div>
+    </div>
+
+    <!-- Funnel -->
+    <div class="sec">
+      <div class="sec-hdr"><span class="sec-title">Conversion Funnel</span></div>
+      <div class="sec-body">
+        <div class="funnel-rows" id="funnel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS TAB -->
+  <div class="tab-panel" id="tab-products">
+    <div class="sec">
+      <div class="sec-hdr">
+        <span class="sec-title">Product Performance</span>
+        <span class="sec-badge" id="prod-count">0 products tracked</span>
+      </div>
+      <div class="sec-body" style="padding:0;overflow-x:auto;">
+        <table class="prod-table">
+          <thead class="pt-head">
+            <tr>
+              <th>#</th><th>Product</th>
+              <th class="right">Views</th><th class="right">MOQ</th>
+              <th class="right">WA</th><th class="right">Score</th>
+            </tr>
+          </thead>
+          <tbody id="prod-tbody"></tbody>
+        </table>
+        <div class="empty hidden" id="prod-empty">
+          <div class="empty-icon">📊</div>
+          <div class="empty-txt">No product data yet. Browse the catalogue to generate data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES TAB -->
+  <div class="tab-panel" id="tab-categories">
+    <div class="sec">
+      <div class="sec-hdr"><span class="sec-title">Category Heat Map</span></div>
+      <div class="sec-body">
+        <div class="cat-grid" id="cat-grid"></div>
+        <div class="empty hidden" id="cat-empty">
+          <div class="empty-icon">🌿</div>
+          <div class="empty-txt">No category data yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCHES TAB -->
+  <div class="tab-panel" id="tab-searches">
+    <div class="sec">
+      <div class="sec-hdr"><span class="sec-title">Search Terms</span></div>
+      <div class="sec-body">
+        <div class="search-cloud" id="search-cloud"></div>
+        <div class="empty hidden" id="search-empty">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-txt">No searches recorded yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+</div>
+<script>
+/* ── ADMIN TRIGGER ── */
+document.addEventListener('DOMContentLoaded', function(){
+  if(window.location.hash === '#admin') openAdminPanel();
+  let tapCount = 0, tapTimer = null;
+  const trigger = document.querySelector('.stat-strip') || document.querySelector('.brand-en');
+  if(trigger){
+    trigger.addEventListener('click', function(){
+      tapCount++;
+      clearTimeout(tapTimer);
+      if(tapCount >= 5){ tapCount = 0; openAdminPanel(); return; }
+      tapTimer = setTimeout(()=>{ tapCount = 0; }, 2000);
+    });
+  }
+});
+window.addEventListener('hashchange', function(){
+  if(window.location.hash === '#admin') openAdminPanel();
+});
+
+/* ── CONFIG ── */
+const ADMIN_PASSWORD = 'chand1929';
+
+/* ── AUTH ── */
+function checkPassword(){
+  const pw = document.getElementById('pw-input').value;
+  if(pw === ADMIN_PASSWORD){
+    document.getElementById('auth-gate').classList.add('hidden');
+    loadDashboard();
+  } else {
+    document.getElementById('pw-err').style.display = 'block';
+    document.getElementById('pw-input').value = '';
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPassword(); });
+
+/* ── LOAD DATA FROM FIRESTORE ── */
+async function loadDashboard(){
+  showLoading(true);
+
+  try{
+    /* Wait for Firebase ready — max 5s */
+    if(!window._fsReady){
+      await Promise.race([
+        new Promise(res => window.addEventListener('firebase-ready', res, {once:true})),
+        new Promise((_,rej) => setTimeout(()=>rej(new Error('timeout')), 5000))
+      ]);
+    }
+
+    const { collection, getDocs } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const db = window._fsDb;
+
+    const withTimeout = (p, ms=8000) => Promise.race([
+      p,
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))
+    ]);
+
+    /* Fetch ALL collections from Firestore in parallel */
+    const [prodSnap, dailySnap, catSnap, searchSnap, sessionSnap] = await Promise.all([
+      withTimeout(getDocs(collection(db,'products'))),
+      withTimeout(getDocs(collection(db,'daily'))),
+      withTimeout(getDocs(collection(db,'categories'))),
+      withTimeout(getDocs(collection(db,'searches'))),
+      withTimeout(getDocs(collection(db,'sessions'))),
+    ]);
+
+    /* Parse and normalize — Firestore numbers come back as plain JS numbers */
+    const n = v => typeof v === 'number' ? v : (v && typeof v === 'object' && 'operand' in v ? v.operand : 0);
+
+    const products={}, daily={}, categories={}, searches={}, sessions={};
+
+    prodSnap.forEach(doc=>{
+      const d = doc.data();
+      products[doc.id] = {
+        name:      d.name || doc.id,
+        cat:       d.cat  || '',
+        views:     n(d.views),
+        moqOpens:  n(d.moqOpens),
+        waClicks:  n(d.waClicks),
+      };
+    });
+
+    dailySnap.forEach(doc=>{
+      const d = doc.data();
+      daily[doc.id] = { views: n(d.views), moq: n(d.moq), wa: n(d.wa), date: d.date||doc.id };
+    });
+
+    catSnap.forEach(doc=>{
+      const d = doc.data();
+      categories[doc.id] = { name: d.name||doc.id, clicks: n(d.clicks), scrollMs: n(d.scrollMs) };
+    });
+
+    searchSnap.forEach(doc=>{
+      const d = doc.data();
+      searches[doc.id] = { term: d.term||doc.id, count: n(d.count) };
+    });
+
+    sessionSnap.forEach(doc=>{
+      const d = doc.data();
+      sessions[doc.id] = { count: n(d.count), date: d.date||doc.id };
+    });
+
+    console.log('Firestore loaded — products:', Object.keys(products).length,
+      '| sample:', JSON.stringify(Object.values(products)[0]));
+
+    showLoading(false);
+    renderAll({ products, daily, categories, searches, sessions });
+
+  } catch(e){
+    console.warn('Firestore failed:', e.message);
+    showLoading(false);
+    const local = JSON.parse(localStorage.getItem('ca_analytics')||'{}');
+    renderAll(local);
+    const warn = document.createElement('div');
+    warn.style.cssText = 'background:#FEF3C7;border:1px solid #F59E0B;border-radius:8px;padding:8px 12px;font-size:11px;color:#92400E;margin:8px 14px;';
+    warn.textContent = '⚠️ Showing local data — Firebase connection failed: ' + e.message;
+    document.getElementById('main-content').prepend(warn);
+  }
+}
+
+function showLoading(on){
+  const el = document.getElementById('loading-state');
+  if(el) el.style.display = on ? 'block' : 'none';
+}
+
+function showRefreshing(on){
+  const el = document.getElementById('refresh-state');
+  if(el) el.style.display = on ? 'block' : 'none';
+}
+
+/* ── RENDER ALL ── */
+function renderAll(d){
+  if(!d || (!d.products && !d.daily)){
+    renderEmpty(); return;
+  }
+  renderMetrics(d);
+  renderDailyChart(d);
+  renderFunnel(d);
+  renderProducts(d);
+  renderCategories(d);
+  renderSearches(d);
+}
+
+/* ── METRICS ── */
+function renderMetrics(d){
+  const prods = Object.values(d.products||{});
+  const totalViews = prods.reduce((s,p)=>s+(p.views||0),0);
+  const totalMOQ   = prods.reduce((s,p)=>s+(p.moqOpens||0),0);
+  const totalWA    = prods.reduce((s,p)=>s+(p.waClicks||0),0);
+  const sessions   = Object.values(d.sessions||{}).reduce((s,x)=>s+(x.count||0),0) || (d.sessions||0);
+  const moqRate    = totalViews ? Math.round(totalMOQ/totalViews*100) : 0;
+  const waRate     = totalMOQ  ? Math.round(totalWA/totalMOQ*100)   : 0;
+
+  document.getElementById('metrics').innerHTML = `
+    <div class="mc"><div class="mc-lbl">Total Card Views</div><div class="mc-val">${totalViews.toLocaleString('en-IN')}</div><div class="mc-sub">${Object.keys(d.products||{}).length} products seen</div></div>
+    <div class="mc"><div class="mc-lbl">Sessions</div><div class="mc-val">${sessions.toLocaleString('en-IN')}</div><div class="mc-sub">Unique days browsed</div></div>
+    <div class="mc"><div class="mc-lbl">MOQ Opens</div><div class="mc-val">${totalMOQ.toLocaleString('en-IN')}</div><div class="mc-sub">${moqRate}% of views</div></div>
+    <div class="mc"><div class="mc-lbl">WA Enquiries</div><div class="mc-val">${totalWA.toLocaleString('en-IN')}</div><div class="mc-sub">${waRate}% of MOQ opens</div></div>
+  `;
+}
+
+/* ── DAILY CHART ── */
+function renderDailyChart(d){
+  const daily = d.daily || {};
+  const days  = [];
+  for(let i=13; i>=0; i--){
+    const dt = new Date(); dt.setDate(dt.getDate()-i);
+    const key = dt.toISOString().slice(0,10);
+    const day = daily[key] || {};
+    days.push({ label: dt.toLocaleDateString('en-IN',{day:'numeric',month:'short'}), key,
+      views: day.views||0, moq: day.moq||0, wa: day.wa||0 });
+  }
+  const maxV = Math.max(1, ...days.map(x=>x.views));
+  document.getElementById('day-chart').innerHTML = days.map(day=>`
+    <div class="day-col">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1px;flex:1;justify-content:flex-end;width:100%;">
+        <div class="day-bar" style="width:70%;height:${Math.max(2,Math.round((day.wa/maxV)*70))}px;background:#B00020;opacity:.7;"></div>
+        <div class="day-bar" style="width:85%;height:${Math.max(2,Math.round((day.moq/maxV)*70))}px;background:var(--gold);opacity:.8;"></div>
+        <div class="day-bar" style="width:100%;height:${Math.max(2,Math.round((day.views/maxV)*70))}px;background:var(--green);"></div>
+      </div>
+      <div class="day-label">${day.label}</div>
+    </div>`).join('');
+}
+
+/* ── FUNNEL ── */
+function renderFunnel(d){
+  const prods = Object.values(d.products||{});
+  const v = prods.reduce((s,p)=>s+(p.views||0),0);
+  const m = prods.reduce((s,p)=>s+(p.moqOpens||0),0);
+  const w = prods.reduce((s,p)=>s+(p.waClicks||0),0);
+  const maxV = Math.max(1,v);
+  const row = (label, val, color, pct) => `
+    <div class="fn-row">
+      <span class="fn-label">${label}</span>
+      <div class="fn-track">
+        <div class="fn-fill" style="width:${Math.max(5,Math.round(val/maxV*100))}%;background:${color};">
+          <span class="fn-val">${val.toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+      <span class="fn-pct">${pct}</span>
+    </div>`;
+  document.getElementById('funnel').innerHTML =
+    row('Card Views', v, 'var(--green)', '100%') +
+    row('MOQ Opens',  m, 'var(--gold)',  v ? Math.round(m/v*100)+'%':'—') +
+    row('WA Enquiry', w, '#B00020',     m ? Math.round(w/m*100)+'%':'—');
+}
+
+/* ── PRODUCTS ── */
+function renderProducts(d){
+  const prods = d.products || {};
+  const score = p => (p.views||0) + (p.moqOpens||0)*3 + (p.waClicks||0)*5;
+  const list  = Object.entries(prods).map(([sr,p])=>({sr,...p,score:score(p)})).sort((a,b)=>b.score-a.score);
+  document.getElementById('prod-count').textContent = list.length + ' products tracked';
+  if(!list.length){ document.getElementById('prod-empty').classList.remove('hidden'); return; }
+  const maxScore = Math.max(1, list[0].score);
+  const heatColor = pct => pct>.7?'#B8340A':pct>.4?'#C5A059':'#2D5A27';
+  document.getElementById('prod-tbody').innerHTML = list.slice(0,30).map((p,i)=>{
+    const pct = p.score/maxScore;
+    return `<tr class="pt-row">
+      <td class="pt-num" style="color:var(--ink-60)">${i+1}</td>
+      <td><div class="pt-name">${p.name||'—'}</div><div class="pt-cat">${p.cat||'—'}</div></td>
+      <td class="pt-num">${p.views||0}</td>
+      <td class="pt-num">${p.moqOpens||0}</td>
+      <td class="pt-enq">${p.waClicks||0}</td>
+      <td>
+        <div class="heat-pill" style="background:${heatColor(pct)};color:#fff;">${p.score}</div>
+        <div class="score-bar"><div class="score-fill" style="width:${Math.round(pct*100)}%;background:${heatColor(pct)};"></div></div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── CATEGORIES ── */
+function renderCategories(d){
+  const cats = d.categories || {};
+  /* Merge product data into categories */
+  const catStats = {};
+  Object.values(d.products||{}).forEach(p=>{
+    if(!p.cat) return;
+    const k = p.cat;
+    if(!catStats[k]) catStats[k] = {views:0, moq:0, wa:0, scrollMs:0, clicks:0};
+    catStats[k].views += p.views||0;
+    catStats[k].moq   += p.moqOpens||0;
+    catStats[k].wa    += p.waClicks||0;
+  });
+  Object.values(cats).forEach(c=>{
+    const k = c.name||'Unknown';
+    if(!catStats[k]) catStats[k] = {views:0, moq:0, wa:0, scrollMs:0, clicks:0};
+    catStats[k].clicks   += c.clicks||0;
+    catStats[k].scrollMs += c.scrollMs||0;
+  });
+  const list = Object.entries(catStats).map(([cat,c])=>({cat,...c,score:(c.views||0)+(c.moq||0)*3+(c.wa||0)*5})).sort((a,b)=>b.score-a.score);
+  if(!list.length){ document.getElementById('cat-empty').classList.remove('hidden'); return; }
+  const maxScore = Math.max(1, list[0].score);
+  const palette  = ['#1A3A14','#2D5A27','#3A7033','#4A8A42','#5A9A52','#6AAA62','#7ABB72','#8ACA82','#9AD992','#AAE8A2','#BBF0B2','#C5A059'];
+  document.getElementById('cat-grid').innerHTML = list.map((c,i)=>{
+    const col  = palette[Math.min(i,palette.length-1)];
+    const pct  = Math.round(c.score/maxScore*100);
+    const mins = Math.round((c.scrollMs||0)/60000);
+    return `<div class="cat-cell" style="background:${col};">
+      <div class="cat-name">${c.cat}</div>
+      <div class="cat-stats">
+        <span class="cat-stat">👁 ${c.views||0}</span>
+        <span class="cat-stat">📦 ${c.moq||0}</span>
+        <span class="cat-stat">⏱ ${mins}m</span>
+      </div>
+      <div class="heat-bar-wrap"><div class="heat-bar-fill" style="width:${pct}%;"></div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ── SEARCHES ── */
+function renderSearches(d){
+  const searches = d.searches || {};
+  const list = Object.values(searches).sort((a,b)=>(b.count||0)-(a.count||0));
+  if(!list.length){ document.getElementById('search-empty').classList.remove('hidden'); return; }
+  const maxCount = list[0].count||1;
+  const colors  = ['#E6F4EC','#FFF8DC','#F5EDF9','#FDE8E8','#E0EEF8','#FFF0E0','#EBF5E3','#EEECF9'];
+  const txColors= ['#2D5A27','#7A5000','#4A1A6B','#B00020','#003560','#9C4500','#2E5C14','#4A3A9C'];
+  document.getElementById('search-cloud').innerHTML = list.slice(0,30).map((item,i)=>{
+    const ci  = i % colors.length;
+    const sz  = Math.round(10 + ((item.count||0)/maxCount)*6);
+    return `<span class="s-tag" style="background:${colors[ci]};color:${txColors[ci]};font-size:${sz}px;">
+      ${item.term||'—'} <span class="s-count">${item.count||0}</span>
+    </span>`;
+  }).join('');
+}
+
+/* ── TABS ── */
+function switchTab(name, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+/* ── EXPORT TO EXCEL ── */
+async function exportData(){
+  if(!window._fsReady){ alert('Firebase not ready yet. Try again in a moment.'); return; }
+  try{
+    const { collection, getDocs } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const db = window._fsDb;
+    const [p,da,c,s] = await Promise.all([
+      getDocs(collection(db,'products')), getDocs(collection(db,'daily')),
+      getDocs(collection(db,'categories')), getDocs(collection(db,'searches'))
+    ]);
+
+    const n = v => typeof v==='number' ? v : 0;
+
+    /* Sheet 1 — Products ranked by heat score */
+    const prodRows = [['SR No.','Product Name','Category','Views','MOQ Opens','WA Enquiries','Heat Score']];
+    const prods = [];
+    p.forEach(d=>{ const x=d.data(); prods.push({sr:d.id,...x}); });
+    prods.sort((a,b)=>(n(b.views)+n(b.moqOpens)*3+n(b.waClicks)*5)-(n(a.views)+n(a.moqOpens)*3+n(a.waClicks)*5));
+    prods.forEach(x=>{
+      const score = n(x.views)+n(x.moqOpens)*3+n(x.waClicks)*5;
+      prodRows.push([x.sr, x.name||'—', x.cat||'—', n(x.views), n(x.moqOpens), n(x.waClicks), score]);
+    });
+
+    /* Sheet 2 — Daily activity */
+    const dailyRows = [['Date','Views','MOQ Opens','WA Enquiries']];
+    const days = [];
+    da.forEach(d=>{ days.push({date:d.id,...d.data()}); });
+    days.sort((a,b)=>a.date.localeCompare(b.date));
+    days.forEach(x=>{ dailyRows.push([x.date, n(x.views), n(x.moq), n(x.wa)]); });
+
+    /* Sheet 3 — Categories */
+    const catRows = [['Category','Clicks','Scroll Time (mins)']];
+    c.forEach(d=>{ const x=d.data(); catRows.push([x.name||d.id, n(x.clicks), Math.round(n(x.scrollMs)/60000)]); });
+
+    /* Sheet 4 — Search terms */
+    const searchRows = [['Search Term','Count']];
+    const searches = [];
+    s.forEach(d=>{ searches.push({term:d.data().term||d.id, count:n(d.data().count)}); });
+    searches.sort((a,b)=>b.count-a.count);
+    searches.forEach(x=>{ searchRows.push([x.term, x.count]); });
+
+    /* Load SheetJS and build workbook */
+    const XLSX = await import('https://cdn.sheetjs.com/xlsx-0.20.1/package/xlsx.mjs');
+    const wb   = XLSX.utils.book_new();
+
+    const ws1 = XLSX.utils.aoa_to_sheet(prodRows);
+    const ws2 = XLSX.utils.aoa_to_sheet(dailyRows);
+    const ws3 = XLSX.utils.aoa_to_sheet(catRows);
+    const ws4 = XLSX.utils.aoa_to_sheet(searchRows);
+
+    ws1['!cols'] = [{wch:8},{wch:30},{wch:16},{wch:8},{wch:10},{wch:12},{wch:10}];
+    ws2['!cols'] = [{wch:12},{wch:8},{wch:10},{wch:12}];
+    ws3['!cols'] = [{wch:22},{wch:8},{wch:18}];
+    ws4['!cols'] = [{wch:26},{wch:8}];
+
+    XLSX.utils.book_append_sheet(wb, ws1, 'Products');
+    XLSX.utils.book_append_sheet(wb, ws2, 'Daily Activity');
+    XLSX.utils.book_append_sheet(wb, ws3, 'Categories');
+    XLSX.utils.book_append_sheet(wb, ws4, 'Searches');
+
+    XLSX.writeFile(wb, 'Chand-Analytics-' + new Date().toISOString().slice(0,10) + '.xlsx');
+
+  } catch(e){
+    console.error('Export failed:', e);
+    alert('Export failed: ' + e.message);
+  }
+}
+
+/* ── RESET (localStorage only — Firestore data preserved) ── */
+function confirmReset(){
+  if(confirm('Reset local analytics cache? Firestore data is preserved.')){
+    localStorage.removeItem('ca_analytics');
+    loadDashboard();
+  }
+}
+
+function renderEmpty(){
+  document.getElementById('metrics').innerHTML = `
+    <div class="mc" style="grid-column:1/-1;text-align:center;padding:24px;">
+      <div style="font-size:24px;margin-bottom:8px;">📊</div>
+      <div style="font-size:13px;font-weight:500;color:var(--ink);">No analytics data yet</div>
+      <div style="font-size:11px;color:var(--ink-60);margin-top:4px;">Share the catalogue link with buyers to start collecting data.</div>
+    </div>`;
+}
+
+</script>
+
+</body>
+</html>
